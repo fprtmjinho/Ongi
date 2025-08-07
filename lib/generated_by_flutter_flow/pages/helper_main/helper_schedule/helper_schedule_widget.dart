@@ -35,12 +35,23 @@ class HelperScheduleWidget extends StatefulWidget {
 class _HelperScheduleWidgetState extends State<HelperScheduleWidget> {
   late HelperScheduleModel _model;
 
+  late final void Function(
+      List<MealTimeBoxStruct>?,
+      List<MedicineInfoStruct>?,
+      ) onApiComplete;
+
   final scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
     super.initState();
     _model = createModel(context, () => HelperScheduleModel());
+    onApiComplete = (mealTimeBox, medicineInfo) {
+      setState(() {
+        widget.data!.mealTimeBox = mealTimeBox;
+        widget.data!.medicineInfo = medicineInfo;
+      });
+    };
   }
 
   @override
@@ -139,13 +150,7 @@ class _HelperScheduleWidgetState extends State<HelperScheduleWidget> {
                                           await actions
                                               .showMealTimePickerDialog(
                                             context,
-                                                (List<MealTimeBoxStruct>? mealTimeBox,
-                                                    List<MedicineInfoStruct>? medicineInfo) {
-                                              setState(() {
-                                                widget.data!.mealTimeBox = mealTimeBox;
-                                                widget.data!.medicineInfo = medicineInfo;
-                                              });
-                                            },
+                                                onApiComplete
                                           );
                                         },
                                         child: Icon(
@@ -256,13 +261,7 @@ class _HelperScheduleWidgetState extends State<HelperScheduleWidget> {
                                         await actions
                                             .showMedicineTypeSelectorDialog(
                                           context,
-                                              (List<MealTimeBoxStruct>? mealTimeBox,
-                                              List<MedicineInfoStruct>? medicineInfo) {
-                                            setState(() {
-                                              widget.data!.mealTimeBox = mealTimeBox;
-                                              widget.data!.medicineInfo = medicineInfo;
-                                            });
-                                          }
+                                              onApiComplete
                                         );
                                       },
                                       child: Icon(
