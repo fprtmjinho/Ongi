@@ -1,0 +1,27 @@
+import '/backend/schema/enums/enums.dart';
+import '/flutter_flow/flutter_flow_theme.dart';
+import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
+import '/generated_by_flutter_flow/components/helper_main_title/helper_main_title_widget.dart';
+import 'dart:ui';
+import 'helper_setting_widget.dart' show HelperSettingWidget;
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
+
+class HelperSettingModel extends FlutterFlowModel<HelperSettingWidget> {
+  ///  State fields for stateful widgets in this page.
+
+  // Model for helper_main_title component.
+  late HelperMainTitleModel helperMainTitleModel;
+
+  @override
+  void initState(BuildContext context) {
+    helperMainTitleModel = createModel(context, () => HelperMainTitleModel());
+  }
+
+  @override
+  void dispose() {
+    helperMainTitleModel.dispose();
+  }
+}

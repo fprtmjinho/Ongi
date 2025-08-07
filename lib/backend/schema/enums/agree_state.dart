@@ -1,0 +1,4 @@
+enum AgreeState{
+  signup,
+  senior
+}

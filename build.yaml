@@ -1,0 +1,73 @@
+builders:
+  api_builder:
+    import: "package:ongi/builders.dart"
+    builder_factories: ["apiBuilder"]
+    build_extensions: {".dart": [".gen.dart"]}
+    auto_apply: dependents
+    build_to: source
+    runs_before: ["source_gen|combining_builder"]
+    applies_builders: ["source_gen|combining_builder"]
+  request_body_builder:
+    import: "package:ongi/builders.dart"
+    builder_factories: [ "requestBodyBuilder" ]
+    build_extensions: {".dart": [".gen.dart"]}
+    auto_apply: dependents
+    build_to: source
+    runs_before: [ "source_gen|combining_builder", "json_serializable:json_serializable" ]
+    applies_builders: [ "source_gen|combining_builder" ]
+  response_body_builder:
+    import: "package:ongi/builders.dart"
+    builder_factories: [ "responseBodyBuilder" ]
+    build_extensions: { ".dart": [ ".gen.dart" ] }
+    auto_apply: dependents
+    build_to: source
+    runs_before: [ "source_gen|combining_builder", "json_serializable:json_serializable" ]
+    applies_builders: [ "source_gen|combining_builder" ]
+  response_object_builder:
+    import: "package:ongi/builders.dart"
+    builder_factories: [ "responseObjectBuilder" ]
+    build_extensions: { ".dart": [ ".gen.dart" ] }
+    auto_apply: dependents
+    build_to: source
+    runs_before: [ "ongi|response_body_builder" ]
+    applies_builders: [ "source_gen|combining_builder" ]
+  response_object_export_builder:
+    import: "package:ongi/builders.dart"
+    builder_factories: [ "responseObjectExportBuilder" ]
+    build_extensions: { ".dart": [ ".gen.dart" ] }
+    auto_apply: dependents
+    build_to: source
+    runs_before: [ "ongi|response_body_builder" ]
+    defaults:
+      generate_for:
+        - lib/response_object/export.dart
+  design_data_object_builder:
+    import: "package:ongi/builders.dart"
+    builder_factories: [ "designDataObjectBuilder" ]
+    build_extensions: { ".dart": [ ".gen.dart" ] }
+    auto_apply: dependents
+    build_to: source
+    runs_before: [ "ongi|response_body_builder" ]
+    applies_builders: [ "source_gen|combining_builder" ]
+
+targets:
+  $default:
+    builders:
+      ongi|api_builder:
+        generate_for:
+          - lib/api/api_definitions.dart
+      ongi|request_body_builder:
+        generate_for:
+          - lib/request_body/*.dart
+      ongi|response_body_builder:
+        generate_for:
+          - lib/response_body/*.dart
+      ongi|response_object_builder:
+        generate_for:
+          - lib/response_object/*.dart
+      ongi|response_object_export_builder:
+        generate_for:
+          - lib/response_object/export/export.dart
+      ongi|design_data_object_builder:
+        generate_for:
+          - lib/design_data_object/*.dart

@@ -1,0 +1,123 @@
+import '../controller_manager.dart';
+
+// class FCMController extends IController {
+//
+//   static const androidChannelId = 'Notification';
+//   static const androidChannelName = 'Notification';
+//   static const androidChannelDesc = '';
+//
+//   @override
+//   Future<void> init() async {
+//     await Firebase.initializeApp(
+//       // options: DefaultFirebaseOptions.currentPlatform,
+//     );
+//
+//     await FirebaseMessaging.instance.requestPermission(
+//       alert: true,
+//       announcement: true,
+//       badge: true,
+//       carPlay: true,
+//       criticalAlert: true,
+//       provisional: true,
+//       sound: true,
+//     );
+//
+//     // Android용 새 Notification Channel
+//     const androidNotificationChannel = AndroidNotificationChannel(
+//       androidChannelId, // 임의의 id
+//       androidChannelName, // 설정에 보일 채널명
+//       description: androidChannelDesc, // 설정에 보일 채널 설명
+//       importance: Importance.max,
+//     );
+//
+//     // Notification Channel을 디바이스에 생성
+//     final flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+//     await flutterLocalNotificationsPlugin
+//         .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+//         ?.createNotificationChannel(androidNotificationChannel);
+//
+//     await flutterLocalNotificationsPlugin.initialize(
+//       const InitializationSettings(
+//         android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+//         iOS: DarwinInitializationSettings(),
+//       ),
+//       onDidReceiveNotificationResponse: onMessageOpenedAppForeground,
+//     );
+//
+//     // 앱이 포그라운드에서 알림이 왔을때(자동으로 수신이 안됨, Local Notification으로 처리)
+//     FirebaseMessaging.onMessage.listen((RemoteMessage rm) {
+//       var notification = rm.notification;
+//       var android = rm.notification?.android;
+//
+//       if (notification != null && android != null) {
+//         flutterLocalNotificationsPlugin.show(
+//           0,
+//           notification.title,
+//           notification.body,
+//           const NotificationDetails(
+//               android: AndroidNotificationDetails(
+//                   androidChannelId,
+//                   androidChannelName,
+//                   importance: Importance.high
+//               ),
+//               iOS: DarwinNotificationDetails(
+//                 presentAlert: true,   // 알림 시 경고 표시
+//                 presentBadge: true,   // 앱 배지 업데이트
+//                 presentSound: true,   // 알림 사운드 재생
+//                 subtitle: 'Subtitle', // 알림의 서브 타이틀
+//                 sound: 'default',     // 사운드 파일 이름 또는 'default'
+//               )
+//           ),
+//           payload: jsonEncode(rm.data),
+//         );
+//       }
+//     });
+//
+//     // 앱이 백그라운드 상태에서 알림을 클릭해서 포그라운드로 돌아왔을때
+//     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage? message) async {
+//       if (message != null) {
+//         await onMessageOpenedApp(message.data);
+//       }
+//     });
+//   }
+//
+//   // 앱이 포그라운드 상태에서 알림을 클릭했을때
+//   Future<void> onMessageOpenedAppForeground(NotificationResponse notificationResponse) async {
+//     if (notificationResponse.payload != null){
+//       await onMessageOpenedApp(jsonDecode(notificationResponse.payload!));
+//     }
+//   }
+//
+//   // 앱이 완전히 종료된 상태에서 알림을 클랙해서 실행했을때
+//   Future<bool> consumeInitMessage() async {
+//     var initialMessage = await FirebaseMessaging.instance.getInitialMessage();
+//     if (initialMessage != null) {
+//       await onMessageOpenedApp(initialMessage.data);
+//       return true;
+//     }
+//
+//     return false;
+//   }
+//
+//   Future<void> onMessageOpenedApp(Map<String, dynamic> data) async {
+//     moveToHomePage(true, null);
+//   }
+//
+//   void saveToken(BuildContext context) async {
+//     String? fcmToken;
+//     try {
+//       fcmToken = await FirebaseMessaging.instance.getToken();
+//     }
+//     on FirebaseException catch (e) {
+//       log("[FCMController] FCM Token Exception: ${e.message}");
+//     }
+//
+//     if (fcmToken != null) {
+//       var request = Request(
+//           FcmSave, request_fcm_save.FcmSave(
+//           fcmToken: fcmToken!));
+//       var response = await sendHttp(
+//           context, request, response_fcm_save.FcmSave.fromJson);
+//     }
+//   }
+// }

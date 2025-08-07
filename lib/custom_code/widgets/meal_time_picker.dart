@@ -1,0 +1,141 @@
+// Automatic FlutterFlow imports
+import 'package:flutter/cupertino.dart';
+import 'package:go_router/go_router.dart';
+import 'package:ongi/controller/controller_manager.dart';
+import 'package:ongi/controller/helper_schedule_controller.dart';
+
+import '/backend/schema/structs/index.dart';
+import '/backend/schema/enums/enums.dart';
+import '/flutter_flow/flutter_flow_theme.dart';
+import '/flutter_flow/flutter_flow_util.dart';
+import '/custom_code/widgets/index.dart'; // Imports other custom widgets
+import '/custom_code/actions/index.dart'; // Imports custom actions
+import '/flutter_flow/custom_functions.dart'; // Imports custom functions
+import 'package:flutter/material.dart';
+// Begin custom widget code
+// DO NOT REMOVE OR MODIFY THE CODE ABOVE!
+
+class MealTimePicker extends StatefulWidget {
+  const MealTimePicker({
+    super.key,
+    this.width,
+    this.height,
+  });
+
+  final double? width;
+  final double? height;
+
+  @override
+  State<MealTimePicker> createState() => _MealTimePickerState();
+}
+
+class _MealTimePickerState extends State<MealTimePicker> {
+  Duration selectedDuration = const Duration(minutes: 2);
+  final TextEditingController _controller = TextEditingController();
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+        width: double.infinity,
+        decoration: BoxDecoration(
+          color: FlutterFlowTheme.of(context).white,
+          borderRadius: BorderRadius.circular(15),
+        ),
+        child: Padding(
+            padding: EdgeInsetsDirectional.fromSTEB(20, 21, 20, 21),
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  TextField(
+                    controller: _controller,
+                    decoration: InputDecoration(
+                      hintText: '아침, 점심, 저녁 중 하나를 입력해주세요.',
+                      filled: true,
+                      fillColor: const Color(0xFFEDEDED),
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide.none,
+                      ),
+                    ),
+                    style: const TextStyle(color: Colors.black),
+                  ),
+                  // Time Picker
+                  Padding(
+                    padding: EdgeInsetsDirectional.fromSTEB(0, 8, 0, 0),
+                    child:
+                    CupertinoTheme(
+                      data: const CupertinoThemeData(
+                        textTheme: CupertinoTextThemeData(
+                          dateTimePickerTextStyle: TextStyle(
+                            color: Colors.white, // ← 여기 색을 원하는 색으로 설정
+                            fontSize: 22,
+                          ),
+                        ),
+                      ),
+                      child: SizedBox(
+                        height: 216,
+                        child: CupertinoTimerPicker(
+                          mode: CupertinoTimerPickerMode.hms,
+                          initialTimerDuration: const Duration(minutes: 2),
+                          onTimerDurationChanged: (Duration newDuration) {
+                            setState(() {
+                              selectedDuration = newDuration;
+                            });
+                          },
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  // Button Row
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: () {
+                            Navigator.pop(context);
+                          },
+                          style: OutlinedButton.styleFrom(
+                            side: const BorderSide(color: Colors.grey),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                          ),
+                          child: const Text('닫기', style: TextStyle(color: Colors.black)),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: ElevatedButton(
+                          onPressed: () async {
+                            if (_controller.text != null &&
+                                _controller.text != '') {
+                              final hours = selectedDuration.inHours.toString().padLeft(2, '0');
+                              final minutes =
+                              (selectedDuration.inMinutes % 60).toString().padLeft(2, '0');
+
+                              final formattedTime = "$hours:$minutes";
+                              await getController<HelperScheduleController>().saveMeal(context, _controller.text, formattedTime);
+                            }
+                            Navigator.pop(context);
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.orange,
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                          ),
+                          child: const Text('저장', style: TextStyle(color: Colors.white)),
+                        ),
+                      ),
+                    ],
+                  )
+                ],
+              ),
+            )
+        )
+    );
+  }
+}

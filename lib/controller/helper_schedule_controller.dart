@@ -1,0 +1,261 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:ongi/api/api_definitions.dart';
+import 'package:ongi/backend/schema/enums/enums.dart';
+import 'package:ongi/controller/controller_manager.dart';
+import 'package:ongi/controller/user_controller.dart';
+import 'package:ongi/custom_code/widgets/index.dart';
+import 'package:ongi/custom_code/widgets/medicine_time_picker.dart';
+import 'package:ongi/widgets/medicine/medicine_type_selector.dart';
+import 'package:ongi_network/network.dart';
+
+import '../backend/schema/structs/index.dart';
+
+import '../flutter_flow/flutter_flow.dart';
+import '../generated_by_flutter_flow/components/medicine_meal/medicine_meal_widget.dart';
+import '../generated_by_flutter_flow/components/medicine_on_time/medicine_on_time_widget.dart';
+import '../generated_by_flutter_flow/components/medicine_type_selector/medicine_type_selector_widget.dart';
+
+import '../request_body/generated/meal_medication_add.dart' as request_meal_medication_add;
+import '../request_body/generated/add_new_meal.dart' as request_add_new_meal;
+import '../request_body/generated/time_medication_add.dart' as request_medication_time_add;
+
+import '../response_body/generated/get_all_user_schedule.dart' as response_get_all_schedule;
+import '../response_body/generated/meal_medication_add.dart' as response_meal_medication_add;
+import '../response_body/generated/add_new_meal.dart' as response_add_new_meal;
+import '../response_body/generated/time_medication_add.dart' as response_medication_time_add;
+
+class HelperScheduleController extends IController {
+  List<MealTimeBoxStruct> mealTimeBox = [];
+  List<MedicineInfoStruct> medicineInfo = [];
+
+  @override
+  Future<void> init() async {
+    mealTimeBox = [];
+    medicineInfo = [];
+  }
+
+  Future apiAllUserSchedule(BuildContext context) async {
+    init();
+    var request = Request(
+        GetAllUserSchedule, EmptyRequestBody());
+    var response = await sendHttp(
+        context, request,
+        response_get_all_schedule.GetAllUserSchedule.fromJson);
+    if (response.statusCode == 200) {
+      saveAllMealSchedule(response.body!.data!.userMealList!);
+      saveAllMedicineSchedule(response.body!.data!.userMedicationList!);
+    } else if (response.statusCode == 404) {
+      // TODO : reissue or login page
+    }
+  }
+  void saveAllMealSchedule(List<response_get_all_schedule.UserMealObject> data){
+    var mealType = MealType.BREAKFAST;
+    var name = "";
+    data.forEach((schedule){
+      print(schedule.mealId);
+      switch (schedule.mealType){
+        case "BREAKFAST":
+          mealType = MealType.BREAKFAST;
+          name = "아침식사";
+          break;
+        case "LUNCH":
+          mealType = MealType.LUNCH;
+          name = "점심식사";
+          break;
+        case "DINNER":
+          mealType = MealType.DINNER;
+          name = "저녁식사";
+          break;
+      }
+      String timeStr = schedule.mealTime!;
+      mealTimeBox.add(MealTimeBoxStruct(state: mealType, name: name, time: timeStr));
+    });
+  }
+  void saveAllMedicineSchedule(List<response_get_all_schedule.UserMedicationObject> data){
+    data.forEach((schedule){
+      switch(schedule.type){
+        case "FIXED_TIME":
+          var value = getMedicineTimeInfo(schedule);
+          medicineInfo.add(value);
+        case "MEAL_BASED":
+          var value = getMedicineMealInfo(schedule);
+          medicineInfo.add(value);
+      }
+    });
+  }
+
+  MedicineInfoStruct getMedicineMealInfo(response_get_all_schedule.UserMedicationObject schedule) {
+    var mealInfo = MedicineMealInfoStruct(before: false, after: false, breakfast: false, lunch: false, dinner: false);
+    switch(schedule.intakeTiming){
+      case "BEFORE_MEAL":
+        mealInfo.before = true;
+        break;
+      case "AFTER_MEAL":
+        mealInfo.after = true;
+        break;
+    }
+    schedule.mealTypeList!.forEach((data){
+      switch(data){
+        case "BREAKFAST":
+          mealInfo.breakfast = true;
+          break;
+        case "LUNCH":
+          mealInfo.lunch = true;
+          break;
+        case "DINNER":
+          mealInfo.dinner = true;
+          break;
+      }
+    });
+    var medicine = MedicineInfoStruct(
+        id: schedule.id,
+        name: schedule.medicationName!,
+        state: MedicineInfoState.Meal,
+        mealInfo: mealInfo,
+        onTimeInfo: []
+    );
+    return medicine;
+  }
+  MedicineInfoStruct getMedicineTimeInfo(response_get_all_schedule.UserMedicationObject schedule) {
+    var mealInfo = MedicineMealInfoStruct(before: false, after: false, breakfast: false, lunch: false, dinner: false);
+    List<MedicineOnTimeInfoStruct> onTimeInfo = <MedicineOnTimeInfoStruct>[];
+    schedule.timeList!.forEach((data){
+      final now = DateTime.now();
+      final parts = data.split(':');
+      final hour = int.parse(parts[0]);
+      final minute = int.parse(parts[1]);
+      onTimeInfo.add(MedicineOnTimeInfoStruct(time: DateTime(now.year, now.month, now.day, hour, minute)));
+    });
+    var medicine = MedicineInfoStruct(
+        id: schedule.id,
+        name: schedule.medicationName!,
+        state: MedicineInfoState.OnTime,
+        mealInfo: mealInfo,
+        onTimeInfo: onTimeInfo
+    );
+    return medicine;
+  }
+  Future showMedicineTypeSelectorDialog(BuildContext context) async {
+    await showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return Dialog(
+              child: MedicineTypeSelectorWidget()
+          );
+        });
+  }
+  Future showMedicineOnTimeDialog(BuildContext context, String name) async {
+    context.pop();
+    await showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return Dialog(
+              child: MedicineOnTimeWidget(name: name)
+          );
+        });
+  }
+  Future showMedicineMealDialog(BuildContext context, String name) async {
+    context.pop();
+    await showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return Dialog(
+              child: MedicineMealWidget(name: name,)
+          );
+        });
+  }
+  Future saveMedicineMeal(BuildContext context, String name, List<TimeState> timeState, MealState mealState,) async {
+    var intakeTiming = "";
+    switch (mealState){
+      case MealState.after:
+        intakeTiming = "AFTER_MEAL";
+        break;
+      case MealState.before:
+        intakeTiming = "BEFORE_MEAL";
+        break;
+      case MealState.None:
+        // TODO: Handle this case.
+        throw UnimplementedError();
+    }
+    List<String> mealTypeList = [];
+    timeState.forEach((data){
+      if (data == TimeState.Breakfast){
+        mealTypeList.add("BREAKFAST");
+      }else if(data == TimeState.Lunch){
+        mealTypeList.add("LUNCH");
+      }else if(data == TimeState.Dinner){
+        mealTypeList.add("DINNER");
+      }
+    });
+    var timing = getController<UserController>().alertMax;
+    var request = Request(
+        MealMedicationAdd, request_meal_medication_add.MealMedicationAdd(medicationName: name, intakeTiming: intakeTiming, mealTypeList: mealTypeList, remindAfterMinutes: int.parse(timing!)));
+    var response = await sendHttp(
+        context, request,
+        response_meal_medication_add.MealMedicationAdd.fromJson);
+    if(response.statusCode == 201){
+
+    }else if(response.statusCode == 404){
+      //TODO : reissue or login page
+    }else if(response.statusCode == 409){
+
+    }
+  }
+  Future showMealTimePickerDialog(BuildContext context) async {
+    await showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return Dialog(
+              child: MealTimePicker()
+          );
+        });
+  }
+  Future saveMeal(BuildContext context, String name, String time) async{
+    var mealType = "";
+    if (name.toLowerCase() == "breakfast" || name == "아침"){
+      mealType = "BREAKFAST";
+    }else if(name.toLowerCase() == "lunch" || name == "점심"){
+      mealType = "LUNCH";
+    }else if(name.toLowerCase() == "dinner" || name == "저녁"){
+      mealType = "DINNER";
+    }
+    var request = Request(
+        AddNewMeal, request_add_new_meal.AddNewMeal(meal_type: mealType, meal_time: time));
+    var response = await sendHttp(
+        context, request,
+        response_add_new_meal.AddNewMeal.fromJson);
+    if(response.statusCode == 201){
+
+    }else if (response.statusCode == 404){
+      //TODO : reissue or login page
+    }
+  }
+  Future<MedicineOnTimeInfoStruct> showMedicineTimePickerDialog(BuildContext context, String name) async {
+    DateTime? selectedDateTime = await showDialog<DateTime>(
+        context: context,
+        builder: (BuildContext context) {
+          return Dialog(
+              child: MedicineTimePicker(name: name)
+          );
+        });
+    var result = MedicineOnTimeInfoStruct(time: selectedDateTime);
+    return result;
+  }
+  Future saveMedicineTime(BuildContext context, String name, List<MedicineOnTimeInfoStruct> time) async{
+    List<String> timeList = [];
+    time.forEach((data){
+      timeList.add(DateFormat('HH:mm').format(data.time!));
+    });
+    var request = Request(
+        TimeMedicationAdd, request_medication_time_add.TimeMedicationAdd(medicationName: name, timeList: timeList, remindAfterMinutes: int.parse(getController<UserController>().alertMax!)));
+    var response = await sendHttp(
+        context, request,
+        response_medication_time_add.TimeMedicationAdd.fromJson);
+    if(response.statusCode == 201){
+
+    }else if(response.statusCode == 404){
+      // TODO reissue or login page
+    }
+  }
+}

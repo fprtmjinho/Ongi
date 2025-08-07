@@ -1,0 +1,4 @@
+enum MedicineInfoState{
+  OnTime,
+  Meal
+}
