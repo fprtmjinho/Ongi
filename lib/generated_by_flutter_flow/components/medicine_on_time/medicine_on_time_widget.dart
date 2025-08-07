@@ -13,9 +13,11 @@ import 'medicine_on_time_model.dart';
 export 'medicine_on_time_model.dart';
 
 class MedicineOnTimeWidget extends StatefulWidget {
+  final void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete;
   const MedicineOnTimeWidget({
     super.key,
     required this.name,
+    required this.onApiComplete
   });
 
   final String? name;
@@ -368,7 +370,9 @@ class _MedicineOnTimeWidgetState extends State<MedicineOnTimeWidget> {
                             context,
                             widget!.name!,
                             _model.timeList.toList(),
+                            widget.onApiComplete
                           );
+                          Navigator.pop(context);
                         },
                         child: Container(
                           width: 100,

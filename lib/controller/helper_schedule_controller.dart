@@ -136,36 +136,36 @@ class HelperScheduleController extends IController {
     );
     return medicine;
   }
-  Future showMedicineTypeSelectorDialog(BuildContext context) async {
+  Future showMedicineTypeSelectorDialog(BuildContext context, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
     await showDialog(
         context: context,
         builder: (BuildContext context) {
           return Dialog(
-              child: MedicineTypeSelectorWidget()
+              child: MedicineTypeSelectorWidget(onApiComplete: onApiComplete)
           );
         });
   }
-  Future showMedicineOnTimeDialog(BuildContext context, String name) async {
+  Future showMedicineOnTimeDialog(BuildContext context, String name, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
     context.pop();
     await showDialog(
         context: context,
         builder: (BuildContext context) {
           return Dialog(
-              child: MedicineOnTimeWidget(name: name)
+              child: MedicineOnTimeWidget(name: name, onApiComplete: onApiComplete)
           );
         });
   }
-  Future showMedicineMealDialog(BuildContext context, String name) async {
-    context.pop();
+  Future showMedicineMealDialog(BuildContext context, String name, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
+    Navigator.pop(context);
     await showDialog(
         context: context,
         builder: (BuildContext context) {
           return Dialog(
-              child: MedicineMealWidget(name: name,)
+              child: MedicineMealWidget(name: name, onApiComplete: onApiComplete)
           );
         });
   }
-  Future saveMedicineMeal(BuildContext context, String name, List<TimeState> timeState, MealState mealState,) async {
+  Future saveMedicineMeal(BuildContext context, String name, List<TimeState> timeState, MealState mealState, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
     var intakeTiming = "";
     switch (mealState){
       case MealState.after:
@@ -195,23 +195,25 @@ class HelperScheduleController extends IController {
         context, request,
         response_meal_medication_add.MealMedicationAdd.fromJson);
     if(response.statusCode == 201){
-
+      await apiAllUserSchedule(context);
+      onApiComplete(mealTimeBox, medicineInfo);
+      Navigator.pop(context);
     }else if(response.statusCode == 404){
       //TODO : reissue or login page
     }else if(response.statusCode == 409){
 
     }
   }
-  Future showMealTimePickerDialog(BuildContext context) async {
+  Future showMealTimePickerDialog(BuildContext context, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
     await showDialog(
         context: context,
         builder: (BuildContext context) {
           return Dialog(
-              child: MealTimePicker()
+              child: MealTimePicker(onApiComplete: onApiComplete)
           );
         });
   }
-  Future saveMeal(BuildContext context, String name, String time) async{
+  Future saveMeal(BuildContext context, String name, String time, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async{
     var mealType = "";
     if (name.toLowerCase() == "breakfast" || name == "아침"){
       mealType = "BREAKFAST";
@@ -226,7 +228,9 @@ class HelperScheduleController extends IController {
         context, request,
         response_add_new_meal.AddNewMeal.fromJson);
     if(response.statusCode == 201){
-
+      await apiAllUserSchedule(context);
+      onApiComplete(mealTimeBox, medicineInfo);
+      Navigator.pop(context);
     }else if (response.statusCode == 404){
       //TODO : reissue or login page
     }
@@ -242,7 +246,7 @@ class HelperScheduleController extends IController {
     var result = MedicineOnTimeInfoStruct(time: selectedDateTime);
     return result;
   }
-  Future saveMedicineTime(BuildContext context, String name, List<MedicineOnTimeInfoStruct> time) async{
+  Future saveMedicineTime(BuildContext context, String name, List<MedicineOnTimeInfoStruct> time, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async{
     List<String> timeList = [];
     time.forEach((data){
       timeList.add(DateFormat('HH:mm').format(data.time!));
@@ -253,7 +257,9 @@ class HelperScheduleController extends IController {
         context, request,
         response_medication_time_add.TimeMedicationAdd.fromJson);
     if(response.statusCode == 201){
-
+      await apiAllUserSchedule(context);
+      onApiComplete(mealTimeBox, medicineInfo);
+      Navigator.pop(context);
     }else if(response.statusCode == 404){
       // TODO reissue or login page
     }

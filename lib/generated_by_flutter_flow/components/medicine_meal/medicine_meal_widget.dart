@@ -1,3 +1,4 @@
+import '../../../backend/schema/structs/index.dart';
 import '/backend/schema/enums/enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -12,9 +13,11 @@ import 'medicine_meal_model.dart';
 export 'medicine_meal_model.dart';
 
 class MedicineMealWidget extends StatefulWidget {
+  final void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete;
   const MedicineMealWidget({
     super.key,
     required this.name,
+    required this.onApiComplete
   });
 
   final String? name;
@@ -707,7 +710,9 @@ class _MedicineMealWidgetState extends State<MedicineMealWidget> {
                               widget!.name!,
                               _model.timeState.toList(),
                               _model.mealState!,
+                              widget.onApiComplete
                             );
+                            Navigator.pop(context);
                           }
                         },
                         child: Container(

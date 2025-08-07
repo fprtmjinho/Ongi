@@ -16,10 +16,12 @@ import 'package:flutter/material.dart';
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
 class MealTimePicker extends StatefulWidget {
+  final void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete;
   const MealTimePicker({
     super.key,
     this.width,
     this.height,
+    required this.onApiComplete
   });
 
   final double? width;
@@ -119,9 +121,9 @@ class _MealTimePickerState extends State<MealTimePicker> {
                               (selectedDuration.inMinutes % 60).toString().padLeft(2, '0');
 
                               final formattedTime = "$hours:$minutes";
-                              await getController<HelperScheduleController>().saveMeal(context, _controller.text, formattedTime);
+                              await getController<HelperScheduleController>().saveMeal(context, _controller.text, formattedTime, widget.onApiComplete);
+                              Navigator.pop(context);
                             }
-                            Navigator.pop(context);
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.orange,

@@ -64,6 +64,7 @@ class _CheckBoxWidgetState extends State<CheckBoxWidget> {
             return ListView.builder(
               padding: EdgeInsets.zero,
               shrinkWrap: true,
+              physics: NeverScrollableScrollPhysics(),
               scrollDirection: Axis.vertical,
               itemCount: checkBoxItem.length,
               itemBuilder: (context, checkBoxItemIndex) {

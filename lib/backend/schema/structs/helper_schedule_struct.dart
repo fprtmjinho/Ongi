@@ -5,6 +5,6 @@ class HelperScheduleStruct{
     required this.mealTimeBox,
     required this.medicineInfo,
   });
-  final List<MealTimeBoxStruct>? mealTimeBox;
-  final List<MedicineInfoStruct>? medicineInfo;
+  List<MealTimeBoxStruct>? mealTimeBox;
+  List<MedicineInfoStruct>? medicineInfo;
 }

@@ -139,6 +139,13 @@ class _HelperScheduleWidgetState extends State<HelperScheduleWidget> {
                                           await actions
                                               .showMealTimePickerDialog(
                                             context,
+                                                (List<MealTimeBoxStruct>? mealTimeBox,
+                                                    List<MedicineInfoStruct>? medicineInfo) {
+                                              setState(() {
+                                                widget.data!.mealTimeBox = mealTimeBox;
+                                                widget.data!.medicineInfo = medicineInfo;
+                                              });
+                                            },
                                           );
                                         },
                                         child: Icon(
@@ -168,6 +175,7 @@ class _HelperScheduleWidgetState extends State<HelperScheduleWidget> {
 
                                       return ListView.separated(
                                         padding: EdgeInsets.zero,
+                                        physics: NeverScrollableScrollPhysics(),
                                         shrinkWrap: true,
                                         scrollDirection: Axis.vertical,
                                         itemCount: mealTimeBoxItems.length,
@@ -248,6 +256,13 @@ class _HelperScheduleWidgetState extends State<HelperScheduleWidget> {
                                         await actions
                                             .showMedicineTypeSelectorDialog(
                                           context,
+                                              (List<MealTimeBoxStruct>? mealTimeBox,
+                                              List<MedicineInfoStruct>? medicineInfo) {
+                                            setState(() {
+                                              widget.data!.mealTimeBox = mealTimeBox;
+                                              widget.data!.medicineInfo = medicineInfo;
+                                            });
+                                          }
                                         );
                                       },
                                       child: Icon(
@@ -278,6 +293,7 @@ class _HelperScheduleWidgetState extends State<HelperScheduleWidget> {
                                     return ListView.separated(
                                       padding: EdgeInsets.zero,
                                       shrinkWrap: true,
+                                      physics: NeverScrollableScrollPhysics(),
                                       scrollDirection: Axis.vertical,
                                       itemCount: medicineInfoItmes.length,
                                       separatorBuilder: (_, __) =>

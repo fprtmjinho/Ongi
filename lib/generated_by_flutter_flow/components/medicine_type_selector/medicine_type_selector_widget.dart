@@ -1,3 +1,4 @@
+import '../../../backend/schema/structs/index.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
@@ -11,7 +12,8 @@ import 'medicine_type_selector_model.dart';
 export 'medicine_type_selector_model.dart';
 
 class MedicineTypeSelectorWidget extends StatefulWidget {
-  const MedicineTypeSelectorWidget({super.key});
+  final void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete;
+  const MedicineTypeSelectorWidget({super.key, required this.onApiComplete});
 
   @override
   State<MedicineTypeSelectorWidget> createState() =>
@@ -189,6 +191,7 @@ class _MedicineTypeSelectorWidgetState
                     await actions.showMedicineMealDialog(
                       context,
                       _model.textController.text,
+                      widget.onApiComplete
                     );
                   }
                 },
@@ -233,6 +236,7 @@ class _MedicineTypeSelectorWidgetState
                     await actions.showMedicineOnTimeDialog(
                       context,
                       _model.textController.text,
+                      widget.onApiComplete
                     );
                   }
                 },
