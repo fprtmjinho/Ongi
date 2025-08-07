@@ -10,6 +10,8 @@ import 'package:ongi/widgets/medicine/medicine_type_selector.dart';
 import 'package:ongi_network/network.dart';
 
 import '../backend/schema/structs/index.dart';
+import 'package:http_parser/http_parser.dart';
+import 'package:dio/dio.dart';
 
 import '../flutter_flow/flutter_flow.dart';
 import '../generated_by_flutter_flow/components/medicine_meal/medicine_meal_widget.dart';
@@ -24,6 +26,7 @@ import '../response_body/generated/get_all_user_schedule.dart' as response_get_a
 import '../response_body/generated/meal_medication_add.dart' as response_meal_medication_add;
 import '../response_body/generated/add_new_meal.dart' as response_add_new_meal;
 import '../response_body/generated/time_medication_add.dart' as response_medication_time_add;
+import 'logic/token_controller.dart';
 
 class HelperScheduleController extends IController {
   List<MealTimeBoxStruct> mealTimeBox = [];
@@ -69,7 +72,7 @@ class HelperScheduleController extends IController {
           break;
       }
       String timeStr = schedule.mealTime!;
-      mealTimeBox.add(MealTimeBoxStruct(state: mealType, name: name, time: timeStr));
+      mealTimeBox.add(MealTimeBoxStruct(id: schedule.mealId, state: mealType, name: name, time: timeStr));
     });
   }
   void saveAllMedicineSchedule(List<response_get_all_schedule.UserMedicationObject> data){
@@ -233,6 +236,58 @@ class HelperScheduleController extends IController {
       Navigator.pop(context);
     }else if (response.statusCode == 404){
       //TODO : reissue or login page
+    }
+  }
+  Future editMedicine(BuildContext context, MealTimeBoxStruct data) async {
+
+  }
+  Future deleteMedicine(BuildContext context, int id) async {
+    String uri = 'https://ongissu.shop/medications/';
+    uri = uri + id.toString();
+
+    final dio = Dio();
+    final accessToken = await getController<TokenController>().getAccessToken(context, VoiceRecord);
+
+    final response = await dio.post(
+      uri,
+      options: Options(
+        headers: {
+          'Authorization': 'Bearer $accessToken',
+        },
+      ),
+    );
+
+    if (response.statusCode == 201) {
+
+    } else {
+    }
+  }
+  Future editMeal(BuildContext context, MealTimeBoxStruct data) async {
+
+  }
+  Future deleteMeal(BuildContext context, int id, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
+    String uri = 'https://ongissu.shop/meals/';
+    uri = uri + id.toString();
+
+    final dio = Dio();
+    final accessToken = await getController<TokenController>().getAccessToken(context, VoiceRecord);
+    final response = await dio.delete(
+      uri,
+      options: Options(
+        headers: {
+          'Authorization': 'Bearer $accessToken',
+          'Content-Type': 'application/json',
+        },
+      ),
+    );
+
+    if (response.statusCode == 204) {
+      mealTimeBox.removeWhere((data) => data.id == id);
+      onApiComplete(mealTimeBox, medicineInfo);
+    } else if (response.statusCode == 403){
+      print("권한 없음");
+    } else if (response.statusCode == 404){
+      // TODO : reissue or loginPage
     }
   }
   Future<MedicineOnTimeInfoStruct> showMedicineTimePickerDialog(BuildContext context, String name) async {

@@ -455,7 +455,7 @@ class _VoiceWidgetState extends State<VoiceWidget> {
                               FlutterFlowTheme.of(context).orangePrimary,
                               textColor: FlutterFlowTheme.of(context).white,
                               action: () async {
-                                context.pop();
+                                Navigator.pop(context);
                               },
                             ),
                           ),

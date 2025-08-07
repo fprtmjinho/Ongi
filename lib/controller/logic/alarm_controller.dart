@@ -82,7 +82,7 @@ class AlarmController extends IController{
     }
   }
   Future saveVoice(BuildContext context, Uint8List filePath) async{
-    final uri = Uri.parse('http://3.39.152.224:8080/user/voice/record');
+    final uri = 'https://ongissu.shop/user/voice/record';
 
     final dio = Dio();
     final accessToken = await getController<TokenController>().getAccessToken(context, VoiceRecord);
@@ -95,7 +95,7 @@ class AlarmController extends IController{
     });
 
     final response = await dio.post(
-      'http://3.39.152.224:8080/user/voice/record',
+      uri,
       data: formData,
       options: Options(
         headers: {

@@ -1,7 +1,9 @@
 import '/backend/schema/structs/index.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -10,9 +12,11 @@ import 'meal_timebox_model.dart';
 export 'meal_timebox_model.dart';
 
 class MealTimeboxWidget extends StatefulWidget {
+  final void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete;
   const MealTimeboxWidget({
     super.key,
     required this.data,
+    required this.onApiComplete
   });
 
   final MealTimeBoxStruct? data;
@@ -115,21 +119,78 @@ class _MealTimeboxWidgetState extends State<MealTimeboxWidget> {
                 ),
               ],
             ),
-            Text(
-              '수정',
-              style: FlutterFlowTheme.of(context).bodyMedium.override(
-                font: GoogleFonts.roboto(
-                  fontWeight:
-                  FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-                  fontStyle:
-                  FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+            Row(
+              mainAxisSize: MainAxisSize.max,
+              children: [
+                Padding(
+                  padding: EdgeInsetsDirectional.fromSTEB(0, 0, 16, 0),
+                  child: InkWell(
+                    splashColor: Colors.transparent,
+                    focusColor: Colors.transparent,
+                    hoverColor: Colors.transparent,
+                    highlightColor: Colors.transparent,
+                    onTap: () async {
+                      await actions.deleteMeal(
+                        context,
+                        widget!.data!.id!,
+                        widget.onApiComplete
+                      );
+                    },
+                    child: Text(
+                      '삭제',
+                      style: FlutterFlowTheme.of(context).bodyMedium.override(
+                        font: GoogleFonts.roboto(
+                          fontWeight: FlutterFlowTheme.of(context)
+                              .bodyMedium
+                              .fontWeight,
+                          fontStyle: FlutterFlowTheme.of(context)
+                              .bodyMedium
+                              .fontStyle,
+                        ),
+                        color: FlutterFlowTheme.of(context).error,
+                        letterSpacing: 0.0,
+                        fontWeight: FlutterFlowTheme.of(context)
+                            .bodyMedium
+                            .fontWeight,
+                        fontStyle: FlutterFlowTheme.of(context)
+                            .bodyMedium
+                            .fontStyle,
+                      ),
+                    ),
+                  ),
                 ),
-                letterSpacing: 0.0,
-                fontWeight:
-                FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-                fontStyle:
-                FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-              ),
+                InkWell(
+                  splashColor: Colors.transparent,
+                  focusColor: Colors.transparent,
+                  hoverColor: Colors.transparent,
+                  highlightColor: Colors.transparent,
+                  onTap: () async {
+                    await actions.editMeal(
+                      context,
+                      widget!.data!,
+                    );
+                  },
+                  child: Text(
+                    '수정',
+                    style: FlutterFlowTheme.of(context).bodyMedium.override(
+                      font: GoogleFonts.roboto(
+                        fontWeight: FlutterFlowTheme.of(context)
+                            .bodyMedium
+                            .fontWeight,
+                        fontStyle: FlutterFlowTheme.of(context)
+                            .bodyMedium
+                            .fontStyle,
+                      ),
+                      letterSpacing: 0.0,
+                      fontWeight: FlutterFlowTheme.of(context)
+                          .bodyMedium
+                          .fontWeight,
+                      fontStyle:
+                      FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ],
         ),

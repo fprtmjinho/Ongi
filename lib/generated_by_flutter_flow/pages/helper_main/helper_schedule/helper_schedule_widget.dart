@@ -195,6 +195,7 @@ class _HelperScheduleWidgetState extends State<HelperScheduleWidget> {
                                             key: Key(
                                                 'Keyx7z_${mealTimeBoxItemsIndex}_of_${mealTimeBoxItems.length}'),
                                             data: mealTimeBoxItemsItem,
+                                            onApiComplete: onApiComplete,
                                           );
                                         },
                                       );
