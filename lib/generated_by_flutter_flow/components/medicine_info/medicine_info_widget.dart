@@ -2,9 +2,11 @@ import '/backend/schema/enums/enums.dart';
 import '/backend/schema/structs/index.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
 import '/generated_by_flutter_flow/components/medicine_meal_info/medicine_meal_info_widget.dart';
 import '/generated_by_flutter_flow/components/medicine_on_time_info/medicine_on_time_info_widget.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -13,9 +15,11 @@ import 'medicine_info_model.dart';
 export 'medicine_info_model.dart';
 
 class MedicineInfoWidget extends StatefulWidget {
+  final void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete;
   const MedicineInfoWidget({
     super.key,
     required this.data,
+    required this.onApiComplete
   });
 
   final MedicineInfoStruct? data;
@@ -82,24 +86,83 @@ class _MedicineInfoWidgetState extends State<MedicineInfoWidget> {
                     FlutterFlowTheme.of(context).bodyMedium.fontStyle,
                   ),
                 ),
-                Text(
-                  '수정',
-                  style: FlutterFlowTheme.of(context).bodyMedium.override(
-                    font: GoogleFonts.roboto(
-                      fontWeight: FlutterFlowTheme.of(context)
-                          .bodyMedium
-                          .fontWeight,
-                      fontStyle:
-                      FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                Row(
+                  mainAxisSize: MainAxisSize.max,
+                  children: [
+                    Padding(
+                      padding: EdgeInsetsDirectional.fromSTEB(0, 0, 16, 0),
+                      child: InkWell(
+                        splashColor: Colors.transparent,
+                        focusColor: Colors.transparent,
+                        hoverColor: Colors.transparent,
+                        highlightColor: Colors.transparent,
+                        onTap: () async {
+                          await actions.deleteMedicine(
+                            context,
+                            widget!.data!,
+                              widget.onApiComplete
+                          );
+                        },
+                        child: Text(
+                          '삭제',
+                          style:
+                          FlutterFlowTheme.of(context).bodyMedium.override(
+                            font: GoogleFonts.roboto(
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .fontStyle,
+                            ),
+                            color: FlutterFlowTheme.of(context).error,
+                            fontSize: 15,
+                            letterSpacing: 0.0,
+                            fontWeight: FlutterFlowTheme.of(context)
+                                .bodyMedium
+                                .fontWeight,
+                            fontStyle: FlutterFlowTheme.of(context)
+                                .bodyMedium
+                                .fontStyle,
+                          ),
+                        ),
+                      ),
                     ),
-                    color: FlutterFlowTheme.of(context).grayPrimary,
-                    fontSize: 15,
-                    letterSpacing: 0.0,
-                    fontWeight:
-                    FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-                    fontStyle:
-                    FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                  ),
+                    InkWell(
+                      splashColor: Colors.transparent,
+                      focusColor: Colors.transparent,
+                      hoverColor: Colors.transparent,
+                      highlightColor: Colors.transparent,
+                      onTap: () async {
+                        await actions.editMedicine(
+                          context,
+                          widget!.data!,
+                        );
+                      },
+                      child: Text(
+                        '수정',
+                        style: FlutterFlowTheme.of(context).bodyMedium.override(
+                          font: GoogleFonts.roboto(
+                            fontWeight: FlutterFlowTheme.of(context)
+                                .bodyMedium
+                                .fontWeight,
+                            fontStyle: FlutterFlowTheme.of(context)
+                                .bodyMedium
+                                .fontStyle,
+                          ),
+                          color: FlutterFlowTheme.of(context).grayPrimary,
+                          fontSize: 15,
+                          letterSpacing: 0.0,
+                          fontWeight: FlutterFlowTheme.of(context)
+                              .bodyMedium
+                              .fontWeight,
+                          fontStyle: FlutterFlowTheme.of(context)
+                              .bodyMedium
+                              .fontStyle,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),

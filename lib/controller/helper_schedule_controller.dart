@@ -238,28 +238,33 @@ class HelperScheduleController extends IController {
       //TODO : reissue or login page
     }
   }
-  Future editMedicine(BuildContext context, MealTimeBoxStruct data) async {
+  Future editMedicine(BuildContext context, MedicineInfoStruct data) async {
 
   }
-  Future deleteMedicine(BuildContext context, int id) async {
+  Future deleteMedicine(BuildContext context, MedicineInfoStruct data, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
     String uri = 'https://ongissu.shop/medications/';
-    uri = uri + id.toString();
+    uri = uri + data.id.toString();
 
     final dio = Dio();
     final accessToken = await getController<TokenController>().getAccessToken(context, VoiceRecord);
 
-    final response = await dio.post(
+    final response = await dio.delete(
       uri,
       options: Options(
         headers: {
           'Authorization': 'Bearer $accessToken',
+          'Content-Type': 'application/json',
         },
       ),
     );
 
-    if (response.statusCode == 201) {
-
-    } else {
+    if (response.statusCode == 204) {
+      medicineInfo.removeWhere((n) => n.id == data.id);
+      onApiComplete(mealTimeBox, medicineInfo);
+    } else if (response.statusCode == 403){
+      print("권한 없음");
+    } else if (response.statusCode == 404){
+      // TODO : reissue or loginPage
     }
   }
   Future editMeal(BuildContext context, MealTimeBoxStruct data) async {

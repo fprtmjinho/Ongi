@@ -307,6 +307,7 @@ class _HelperScheduleWidgetState extends State<HelperScheduleWidget> {
                                           key: Key(
                                               'Keyzf9_${medicineInfoItmesIndex}_of_${medicineInfoItmes.length}'),
                                           data: medicineInfoItmesItem,
+                                          onApiComplete: onApiComplete,
                                         );
                                       },
                                     );
