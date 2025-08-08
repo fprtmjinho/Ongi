@@ -17,11 +17,15 @@ import 'package:flutter/material.dart';
 
 class MealTimePicker extends StatefulWidget {
   final void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete;
+  final MealTimeBoxStruct? initialMealData;
+  final bool edit;
   const MealTimePicker({
     super.key,
     this.width,
     this.height,
-    required this.onApiComplete
+    required this.onApiComplete,
+    this.edit = false,
+    this.initialMealData
   });
 
   final double? width;
@@ -34,6 +38,26 @@ class MealTimePicker extends StatefulWidget {
 class _MealTimePickerState extends State<MealTimePicker> {
   Duration selectedDuration = const Duration(minutes: 2);
   final TextEditingController _controller = TextEditingController();
+  @override
+  void initState() {
+    super.initState();
+
+    // 텍스트 필드 초기화
+    if (widget.initialMealData?.name != null) {
+      _controller.text = widget.initialMealData!.name!;
+    }
+
+    // 시간 초기화
+    if (widget.initialMealData?.time != null) {
+      final timeParts = widget.initialMealData!.time!.split(':');
+      if (timeParts.length == 2) {
+        final hours = int.tryParse(timeParts[0]) ?? 0;
+        final minutes = int.tryParse(timeParts[1]) ?? 0;
+        selectedDuration = Duration(hours: hours, minutes: minutes);
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -84,7 +108,7 @@ class _MealTimePickerState extends State<MealTimePicker> {
                         height: 216,
                         child: CupertinoTimerPicker(
                           mode: CupertinoTimerPickerMode.hms,
-                          initialTimerDuration: const Duration(minutes: 2),
+                          initialTimerDuration: selectedDuration,
                           onTimerDurationChanged: (Duration newDuration) {
                             setState(() {
                               selectedDuration = newDuration;
@@ -114,16 +138,18 @@ class _MealTimePickerState extends State<MealTimePicker> {
                       Expanded(
                         child: ElevatedButton(
                           onPressed: () async {
-                            if (_controller.text != null &&
-                                _controller.text != '') {
+                              if (_controller.text.trim().isEmpty) return;
                               final hours = selectedDuration.inHours.toString().padLeft(2, '0');
                               final minutes =
                               (selectedDuration.inMinutes % 60).toString().padLeft(2, '0');
 
                               final formattedTime = "$hours:$minutes";
-                              await getController<HelperScheduleController>().saveMeal(context, _controller.text, formattedTime, widget.onApiComplete);
+                              if (widget.edit) {
+                                await getController<HelperScheduleController>().editMeal(context, widget.initialMealData!.id!, _controller.text, formattedTime, widget.onApiComplete);
+                              } else {
+                                await getController<HelperScheduleController>().saveMeal(context, _controller.text, formattedTime, widget.onApiComplete);
+                              }
                               Navigator.pop(context);
-                            }
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.orange,

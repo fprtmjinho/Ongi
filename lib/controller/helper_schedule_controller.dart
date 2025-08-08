@@ -207,12 +207,12 @@ class HelperScheduleController extends IController {
 
     }
   }
-  Future showMealTimePickerDialog(BuildContext context, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
+  Future showMealTimePickerDialog(BuildContext context, MealTimeBoxStruct? data, bool edit, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
     await showDialog(
         context: context,
         builder: (BuildContext context) {
           return Dialog(
-              child: MealTimePicker(onApiComplete: onApiComplete)
+              child: MealTimePicker(edit: edit, initialMealData : data, onApiComplete: onApiComplete)
           );
         });
   }
@@ -267,9 +267,43 @@ class HelperScheduleController extends IController {
       // TODO : reissue or loginPage
     }
   }
-  Future editMeal(BuildContext context, MealTimeBoxStruct data) async {
+  Future editMeal(BuildContext context, int id, String name, String time, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
+    String uri = 'https://ongissu.shop/meals/meal/';
+    uri = uri + id.toString();
 
+    final dio = Dio();
+    final accessToken = await getController<TokenController>().getAccessToken(context, VoiceRecord);
+
+    var mealType = "";
+    if (name.toLowerCase() == "breakfast" || name == "아침식사"){
+      mealType = "BREAKFAST";
+    }else if(name.toLowerCase() == "lunch" || name == "점심식사"){
+      mealType = "LUNCH";
+    }else if(name.toLowerCase() == "dinner" || name == "저녁식사"){
+      mealType = "DINNER";
+    }
+    final response = await dio.put(
+      uri,
+      data: {
+        "meal_type": mealType,
+        "meal_time": time
+      },
+      options: Options(
+        headers: {
+          'Authorization': 'Bearer $accessToken',
+          'Content-Type': 'application/json',
+        },
+      ),
+    );
+
+    if (response.statusCode == 204) {
+      await apiAllUserSchedule(context);
+      onApiComplete(mealTimeBox, medicineInfo);
+    } else if (response.statusCode == 404){
+      // TODO : reissue or loginPage
+    }
   }
+
   Future deleteMeal(BuildContext context, int id, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
     String uri = 'https://ongissu.shop/meals/';
     uri = uri + id.toString();

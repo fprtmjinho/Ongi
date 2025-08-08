@@ -150,6 +150,8 @@ class _HelperScheduleWidgetState extends State<HelperScheduleWidget> {
                                           await actions
                                               .showMealTimePickerDialog(
                                             context,
+                                                null,
+                                                false,
                                                 onApiComplete
                                           );
                                         },

@@ -22,8 +22,8 @@ Future showMedicineMealDialog(BuildContext context, String name, void Function(L
 Future saveMedicineMeal(BuildContext context, String name, List<TimeState> timeState, MealState mealState, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
   await getController<HelperScheduleController>().saveMedicineMeal(context, name, timeState, mealState, onApiComplete);
 }
-Future showMealTimePickerDialog(BuildContext context, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
-  await getController<HelperScheduleController>().showMealTimePickerDialog(context, onApiComplete);
+Future showMealTimePickerDialog(BuildContext context, MealTimeBoxStruct? data, bool edit, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
+  await getController<HelperScheduleController>().showMealTimePickerDialog(context, data, edit, onApiComplete);
 }
 Future<MedicineOnTimeInfoStruct> showMedicineTimePickerDialog(BuildContext context, String name) async {
   return await getController<HelperScheduleController>().showMedicineTimePickerDialog(context, name);
@@ -37,8 +37,8 @@ Future editMedicine(BuildContext context, MedicineInfoStruct data) async {
 Future deleteMedicine(BuildContext context, MedicineInfoStruct data, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
   await getController<HelperScheduleController>().deleteMedicine(context, data, onApiComplete);
 }
-Future editMeal(BuildContext context, MealTimeBoxStruct data) async {
-  await getController<HelperScheduleController>().editMeal(context, data);
+Future editMeal(BuildContext context, int id, String name, String time, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
+  await getController<HelperScheduleController>().editMeal(context, id, name, time, onApiComplete);
 }
 Future deleteMeal(BuildContext context, int id, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
   await getController<HelperScheduleController>().deleteMeal(context, id, onApiComplete);

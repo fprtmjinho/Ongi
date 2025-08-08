@@ -165,9 +165,12 @@ class _MealTimeboxWidgetState extends State<MealTimeboxWidget> {
                   hoverColor: Colors.transparent,
                   highlightColor: Colors.transparent,
                   onTap: () async {
-                    await actions.editMeal(
-                      context,
-                      widget!.data!,
+                    await actions
+                        .showMealTimePickerDialog(
+                        context,
+                        widget.data,
+                        true,
+                        widget.onApiComplete
                     );
                   },
                   child: Text(
