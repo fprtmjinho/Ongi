@@ -13,3 +13,8 @@ String getSeniorString() {
   final now = DateTime.now();
   return '${now.year}년 ${now.month}월 ${now.day}일이에요';
 }
+double getDistanceString(int step) {
+  const double stepLengthInKm = 0.00055;
+  double distance = step * stepLengthInKm;
+  return double.parse(distance.toStringAsFixed(2));
+}

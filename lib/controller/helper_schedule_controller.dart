@@ -148,15 +148,18 @@ class HelperScheduleController extends IController {
           );
         });
   }
-  Future showMedicineOnTimeDialog(BuildContext context, String name, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
-    Navigator.pop(context);
+  Future showMedicineOnTimeDialog(BuildContext context, String name, int? id, bool edit, List<MedicineOnTimeInfoStruct>? time, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
+    if (!edit) {
+      Navigator.pop(context);
+    }
     await showDialog(
         context: context,
         builder: (BuildContext context) {
           return Dialog(
-              child: MedicineOnTimeWidget(name: name, onApiComplete: onApiComplete)
+              child: MedicineOnTimeWidget(name: name, id: id, edit: edit, timeList : time, onApiComplete: onApiComplete)
           );
         });
+
   }
   Future showMedicineMealDialog(BuildContext context, String name, int? id, bool edit, MedicineMealInfoStruct? data, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
     if(!edit){
@@ -290,6 +293,41 @@ class HelperScheduleController extends IController {
       await apiAllUserSchedule(context);
       onApiComplete(mealTimeBox, medicineInfo);
       Navigator.pop(context);
+    } else if (response.statusCode == 404){
+      // TODO : reissue or loginPage
+    }
+  }
+
+  // TODO : api Test 해야함
+  Future editMedicineTime(BuildContext context, String name, int id, List<MedicineOnTimeInfoStruct> time, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async{
+    String uri = 'https://ongissu.shop/medications/fixed-time/';
+    uri = uri + id.toString();
+    List<String> timeList = [];
+    time.forEach((data){
+      timeList.add(DateFormat('HH:mm').format(data.time!));
+    });
+    final dio = Dio();
+    final accessToken = await getController<TokenController>().getAccessToken(context, VoiceRecord);
+
+    final response = await dio.put(
+      uri,
+      data: {
+        "medicationName": name,
+        "time": timeList
+      },
+      options: Options(
+        headers: {
+          'Authorization': 'Bearer $accessToken',
+          'Content-Type': 'application/json',
+        },
+      ),
+    );
+
+    if (response.statusCode == 204) {
+      onApiComplete(mealTimeBox, medicineInfo);
+      Navigator.pop(context);
+    } else if (response.statusCode == 403){
+      print("권한 없음");
     } else if (response.statusCode == 404){
       // TODO : reissue or loginPage
     }

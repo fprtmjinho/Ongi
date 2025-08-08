@@ -6,6 +6,7 @@ import '/generated_by_flutter_flow/components/medicine_on_time_info_item/medicin
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
@@ -17,10 +18,16 @@ class MedicineOnTimeWidget extends StatefulWidget {
   const MedicineOnTimeWidget({
     super.key,
     required this.name,
+    required this.timeList,
+    this.id,
+    required this.edit,
     required this.onApiComplete
   });
 
   final String? name;
+  final bool edit;
+  final int? id;
+  final List<MedicineOnTimeInfoStruct>? timeList;
 
   @override
   State<MedicineOnTimeWidget> createState() => _MedicineOnTimeWidgetState();
@@ -43,7 +50,12 @@ class _MedicineOnTimeWidgetState extends State<MedicineOnTimeWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => MedicineOnTimeModel());
-
+    SchedulerBinding.instance.addPostFrameCallback((_) async {
+      if (widget.timeList != null){
+        _model.timeList = List<MedicineOnTimeInfoStruct>.from(widget.timeList!);
+        setState(() {});
+      }
+    });
     _model.textController ??= TextEditingController(text: widget!.name);
     _model.textFieldFocusNode ??= FocusNode();
   }
@@ -373,12 +385,16 @@ class _MedicineOnTimeWidgetState extends State<MedicineOnTimeWidget> {
                         hoverColor: Colors.transparent,
                         highlightColor: Colors.transparent,
                         onTap: () async {
-                          await actions.saveMedicineTime(
-                            context,
-                            widget!.name!,
-                            _model.timeList.toList(),
-                            widget.onApiComplete
-                          );
+                          if(widget.edit){
+
+                          } else {
+                            await actions.saveMedicineTime(
+                                context,
+                                widget!.name!,
+                                _model.timeList.toList(),
+                                widget.onApiComplete
+                            );
+                          }
                           Navigator.pop(context);
                         },
                         child: Container(

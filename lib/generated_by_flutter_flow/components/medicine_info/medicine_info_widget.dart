@@ -144,7 +144,14 @@ class _MedicineInfoWidgetState extends State<MedicineInfoWidget> {
                               widget.onApiComplete
                           );
                         } else{
-
+                          await actions.showMedicineOnTimeDialog(
+                              context,
+                              widget.data!.name,
+                              widget.data!.id,
+                              true,
+                              widget.data!.onTimeInfo,
+                              widget.onApiComplete
+                          );
                         }
                       },
                       child: Text(

@@ -7,6 +7,7 @@ import 'package:ongi/controller/senior_home_controller.dart';
 import 'package:ongi/generated_by_flutter_flow/pages/helper_main/helper_home/helper_home_widget.dart';
 import 'package:ongi/generated_by_flutter_flow/pages/helper_main/helper_record/helper_record_widget.dart';
 import 'package:ongi/generated_by_flutter_flow/pages/helper_main/helper_schedule/helper_schedule_widget.dart';
+import 'package:ongi/generated_by_flutter_flow/pages/senior_main/senior_health/senior_health_widget.dart';
 import 'package:ongi/generated_by_flutter_flow/pages/senior_main/senior_home/senior_home_widget.dart';
 import 'package:ongi/generated_by_flutter_flow/pages/senior_main/senior_schedule/senior_schedule_widget.dart';
 import 'package:ongi/generated_by_flutter_flow/pages/senior_main/senior_setting/senior_setting_widget.dart';
@@ -55,11 +56,13 @@ class _SeniorMainPageState extends State<SeniorMainPageView> {
   void onTabTapped(int index) async {
     switch (index) {
       case 0:
-        userData = getController<UserController>().getUserData();
-        await getController<SeniorHomeController>().apiTodayUserSchedule(context);
-        var meal = getController<SeniorHomeController>().mealState;
-        var medicine = getController<SeniorHomeController>().medicineState;
-        _child = SeniorScheduleWidget(meal: meal, medicine: medicine);
+        var data = SeniorHealthStruct(medicine: "medicine", behavior: "behavior", medicineImage: "medicineImage", behaviorImage: "behaviorImage");
+        _child = SeniorHealthWidget(data: data);
+        // userData = getController<UserController>().getUserData();
+        // await getController<SeniorHomeController>().apiTodayUserSchedule(context);
+        // var meal = getController<SeniorHomeController>().mealState;
+        // var medicine = getController<SeniorHomeController>().medicineState;
+        // _child = SeniorScheduleWidget(meal: meal, medicine: medicine);
         break;
       case 1:
         await getController<SeniorHomeController>().sortSeniorHomeItem(context);

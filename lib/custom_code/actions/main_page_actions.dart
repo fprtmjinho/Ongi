@@ -13,8 +13,8 @@ MyInfoDataStruct getMyProfile() {
 Future showMedicineTypeSelectorDialog(BuildContext context, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
   await getController<HelperScheduleController>().showMedicineTypeSelectorDialog(context, onApiComplete);
 }
-Future showMedicineOnTimeDialog(BuildContext context, String name, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
-  await getController<HelperScheduleController>().showMedicineOnTimeDialog(context, name, onApiComplete);
+Future showMedicineOnTimeDialog(BuildContext context, String name, int? id, bool edit, List<MedicineOnTimeInfoStruct>? time, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
+  await getController<HelperScheduleController>().showMedicineOnTimeDialog(context, name, id, edit, time, onApiComplete);
 }
 Future showMedicineMealDialog(BuildContext context, String name, int? id, bool edit, MedicineMealInfoStruct? data, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
   await getController<HelperScheduleController>().showMedicineMealDialog(context, name, id, edit, data, onApiComplete);
@@ -33,6 +33,9 @@ Future saveMedicineTime(BuildContext context, String name, List<MedicineOnTimeIn
 }
 Future editMedicineMeal(BuildContext context, String name, int id, List<TimeState> timeState, MealState mealState, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
   await getController<HelperScheduleController>().editMedicineMeal(context, name, id, timeState, mealState, onApiComplete);
+}
+Future editMedicineTime(BuildContext context, String name, int id, List<MedicineOnTimeInfoStruct>time, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
+  await getController<HelperScheduleController>().editMedicineTime(context, name, id, time, onApiComplete);
 }
 Future deleteMedicine(BuildContext context, MedicineInfoStruct data, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
   await getController<HelperScheduleController>().deleteMedicine(context, data, onApiComplete);

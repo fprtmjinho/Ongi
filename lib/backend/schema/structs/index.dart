@@ -14,3 +14,4 @@ export 'find_id.dart';
 export 'user_data_struct.dart';
 export 'calendar_data_struct.dart';
 export 'senior_home_struct.dart';
+export 'senior_health_struct.dart';

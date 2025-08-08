@@ -239,6 +239,9 @@ class _MedicineTypeSelectorWidgetState
                     await actions.showMedicineOnTimeDialog(
                       context,
                       _model.textController.text,
+                      null,
+                      false,
+                      null,
                       widget.onApiComplete
                     );
                   }
