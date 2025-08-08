@@ -13,6 +13,7 @@ import 'package:provider/provider.dart';
 class MedicineOnTimeModel extends FlutterFlowModel<MedicineOnTimeWidget> {
   ///  Local state fields for this component.
 
+  int cnt = 0;
   List<MedicineOnTimeInfoStruct> timeList = [];
   void addToTimeList(MedicineOnTimeInfoStruct item) => timeList.add(item);
   void removeFromTimeList(MedicineOnTimeInfoStruct item) =>

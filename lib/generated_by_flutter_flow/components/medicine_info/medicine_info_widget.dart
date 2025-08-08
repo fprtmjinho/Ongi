@@ -189,6 +189,7 @@ class _MedicineInfoWidgetState extends State<MedicineInfoWidget> {
               updateCallback: () => safeSetState(() {}),
               child: MedicineOnTimeInfoWidget(
                 data: widget!.data!.onTimeInfo,
+                onComplete: null,
               ),
             ),
         ],

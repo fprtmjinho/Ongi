@@ -2,6 +2,7 @@ import '/backend/schema/enums/enums.dart';
 import '/backend/schema/structs/index.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
 import 'package:flutter/material.dart';
@@ -16,9 +17,11 @@ class MedicineOnTimeInfoItemWidget extends StatefulWidget {
   const MedicineOnTimeInfoItemWidget({
     super.key,
     required this.data,
+    required this.onComplete,
   });
 
   final MedicineOnTimeInfoStruct? data;
+  final void Function(int id)? onComplete;
 
   @override
   State<MedicineOnTimeInfoItemWidget> createState() =>
@@ -66,64 +69,109 @@ class _MedicineOnTimeInfoItemWidgetState
   Widget build(BuildContext context) {
     return Row(
       mainAxisSize: MainAxisSize.max,
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        if (_model.timeState == TimeState.Breakfast)
-          Padding(
-            padding: EdgeInsetsDirectional.fromSTEB(0, 0, 24, 0),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Image.asset(
-                'assets/images/senior_medicine_morning.png',
-                width: 24,
-                height: 24,
-                fit: BoxFit.cover,
+        Row(
+          mainAxisSize: MainAxisSize.max,
+          children: [
+            if (_model.timeState == TimeState.Breakfast)
+              Padding(
+                padding: EdgeInsetsDirectional.fromSTEB(0, 0, 24, 0),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.asset(
+                    'assets/images/senior_medicine_morning.png',
+                    width: 24,
+                    height: 24,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              ),
+            if (_model.timeState == TimeState.Lunch)
+              Padding(
+                padding: EdgeInsetsDirectional.fromSTEB(0, 0, 24, 0),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.asset(
+                    'assets/images/senior_medicine_afternoon.png',
+                    width: 24,
+                    height: 24,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              ),
+            if (_model.timeState == TimeState.Dinner)
+              Padding(
+                padding: EdgeInsetsDirectional.fromSTEB(0, 0, 24, 0),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.asset(
+                    'assets/images/senior_medicine_evening.png',
+                    width: 24,
+                    height: 24,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              ),
+            Text(
+              valueOrDefault<String>(
+                _model.timeString,
+                'time',
+              ),
+              style: FlutterFlowTheme.of(context).bodyMedium.override(
+                font: GoogleFonts.roboto(
+                  fontWeight:
+                  FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                  fontStyle:
+                  FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                ),
+                color: FlutterFlowTheme.of(context).blackTitle,
+                fontSize: 24,
+                letterSpacing: 0.0,
+                fontWeight:
+                FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                fontStyle:
+                FlutterFlowTheme.of(context).bodyMedium.fontStyle,
               ),
             ),
-          ),
-        if (_model.timeState == TimeState.Lunch)
-          Padding(
-            padding: EdgeInsetsDirectional.fromSTEB(0, 0, 24, 0),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Image.asset(
-                'assets/images/senior_medicine_afternoon.png',
-                width: 24,
-                height: 24,
-                fit: BoxFit.cover,
-              ),
-            ),
-          ),
-        if (_model.timeState == TimeState.Dinner)
-          Padding(
-            padding: EdgeInsetsDirectional.fromSTEB(0, 0, 24, 0),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Image.asset(
-                'assets/images/senior_medicine_evening.png',
-                width: 24,
-                height: 24,
-                fit: BoxFit.cover,
-              ),
-            ),
-          ),
-        Text(
-          valueOrDefault<String>(
-            _model.timeString,
-            'time',
-          ),
-          style: FlutterFlowTheme.of(context).bodyMedium.override(
-            font: GoogleFonts.roboto(
-              fontWeight:
-              FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-              fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-            ),
-            color: FlutterFlowTheme.of(context).blackTitle,
-            fontSize: 24,
-            letterSpacing: 0.0,
-            fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-            fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-          ),
+          ],
         ),
+        if(widget.onComplete != null)
+          Padding(
+            padding: EdgeInsetsDirectional.fromSTEB(0, 0, 16, 0),
+            child: Row(
+              mainAxisSize: MainAxisSize.max,
+              children: [
+                InkWell(
+                  splashColor: Colors.transparent,
+                  focusColor: Colors.transparent,
+                  hoverColor: Colors.transparent,
+                  highlightColor: Colors.transparent,
+                  onTap: () async {
+                    widget.onComplete!(widget.data!.id!);
+                  },
+                  child: Text(
+                    '삭제',
+                    style: FlutterFlowTheme.of(context).bodyMedium.override(
+                      font: GoogleFonts.roboto(
+                        fontWeight: FlutterFlowTheme.of(context)
+                            .bodyMedium
+                            .fontWeight,
+                        fontStyle:
+                        FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                      ),
+                      color: FlutterFlowTheme.of(context).error,
+                      letterSpacing: 0.0,
+                      fontWeight:
+                      FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                      fontStyle:
+                      FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
       ],
     );
   }

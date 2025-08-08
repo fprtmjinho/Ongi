@@ -35,6 +35,10 @@ class _MedicineOnTimeWidgetState extends State<MedicineOnTimeWidget> {
     _model.onUpdate();
   }
 
+  void delete(int id){
+    _model.timeList.removeWhere((data) => data.id == id);
+    setState((){});
+  }
   @override
   void initState() {
     super.initState();
@@ -233,10 +237,12 @@ class _MedicineOnTimeWidgetState extends State<MedicineOnTimeWidget> {
                 onPressed: () async {
                   _model.result = await actions.showMedicineTimePickerDialog(
                     context,
+                    _model.cnt,
                     widget!.name!,
                   );
                   if(_model.result != null){
                     _model.addToTimeList(_model.result!);
+                    _model.cnt++;
                   }
                   safeSetState(() {});
 
@@ -291,6 +297,7 @@ class _MedicineOnTimeWidgetState extends State<MedicineOnTimeWidget> {
                         key: Key(
                             'Keyliu_${timeItemIndex}_of_${timeItem.length}'),
                         data: timeItemItem,
+                        onComplete: delete,
                       );
                     },
                   );

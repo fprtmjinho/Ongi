@@ -25,8 +25,8 @@ Future saveMedicineMeal(BuildContext context, String name, List<TimeState> timeS
 Future showMealTimePickerDialog(BuildContext context, MealTimeBoxStruct? data, bool edit, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
   await getController<HelperScheduleController>().showMealTimePickerDialog(context, data, edit, onApiComplete);
 }
-Future<MedicineOnTimeInfoStruct> showMedicineTimePickerDialog(BuildContext context, String name) async {
-  return await getController<HelperScheduleController>().showMedicineTimePickerDialog(context, name);
+Future<MedicineOnTimeInfoStruct> showMedicineTimePickerDialog(BuildContext context, int cnt, String name) async {
+  return await getController<HelperScheduleController>().showMedicineTimePickerDialog(context, cnt, name);
 }
 Future saveMedicineTime(BuildContext context, String name, List<MedicineOnTimeInfoStruct>time, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async{
   await getController<HelperScheduleController>().saveMedicineTime(context, name, time, onApiComplete);

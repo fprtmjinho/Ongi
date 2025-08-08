@@ -13,9 +13,11 @@ class MedicineOnTimeInfoWidget extends StatefulWidget {
   const MedicineOnTimeInfoWidget({
     super.key,
     required this.data,
+    required this.onComplete
   });
 
   final List<MedicineOnTimeInfoStruct>? data;
+  final void Function(int id)? onComplete;
 
   @override
   State<MedicineOnTimeInfoWidget> createState() =>
@@ -75,6 +77,7 @@ class _MedicineOnTimeInfoWidgetState extends State<MedicineOnTimeInfoWidget> {
                   return MedicineOnTimeInfoItemWidget(
                     key: Key('Keyih9_${infoItemsIndex}_of_${infoItems.length}'),
                     data: infoItemsItem,
+                    onComplete: widget.onComplete,
                   );
                 },
               );

@@ -128,7 +128,7 @@ class HelperScheduleController extends IController {
       final parts = data.split(':');
       final hour = int.parse(parts[0]);
       final minute = int.parse(parts[1]);
-      onTimeInfo.add(MedicineOnTimeInfoStruct(time: DateTime(now.year, now.month, now.day, hour, minute)));
+      onTimeInfo.add(MedicineOnTimeInfoStruct(id: 0, time: DateTime(now.year, now.month, now.day, hour, minute)));
     });
     var medicine = MedicineInfoStruct(
         id: schedule.id,
@@ -149,7 +149,7 @@ class HelperScheduleController extends IController {
         });
   }
   Future showMedicineOnTimeDialog(BuildContext context, String name, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
-    context.pop();
+    Navigator.pop(context);
     await showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -382,7 +382,7 @@ class HelperScheduleController extends IController {
       // TODO : reissue or loginPage
     }
   }
-  Future<MedicineOnTimeInfoStruct> showMedicineTimePickerDialog(BuildContext context, String name) async {
+  Future<MedicineOnTimeInfoStruct> showMedicineTimePickerDialog(BuildContext context, int cnt, String name) async {
     DateTime? selectedDateTime = await showDialog<DateTime>(
         context: context,
         builder: (BuildContext context) {
@@ -390,7 +390,7 @@ class HelperScheduleController extends IController {
               child: MedicineTimePicker(name: name)
           );
         });
-    var result = MedicineOnTimeInfoStruct(time: selectedDateTime);
+    var result = MedicineOnTimeInfoStruct(id : cnt+1, time: selectedDateTime);
     return result;
   }
   Future saveMedicineTime(BuildContext context, String name, List<MedicineOnTimeInfoStruct> time, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async{
