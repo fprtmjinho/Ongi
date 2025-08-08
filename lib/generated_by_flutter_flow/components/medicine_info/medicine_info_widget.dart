@@ -134,10 +134,18 @@ class _MedicineInfoWidgetState extends State<MedicineInfoWidget> {
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () async {
-                        await actions.editMedicine(
-                          context,
-                          widget!.data!,
-                        );
+                        if(widget.data!.state == MedicineInfoState.Meal){
+                          await actions.showMedicineMealDialog(
+                              context,
+                              widget.data!.name,
+                              widget.data!.id,
+                              true,
+                              widget.data!.mealInfo,
+                              widget.onApiComplete
+                          );
+                        } else{
+
+                        }
                       },
                       child: Text(
                         '수정',

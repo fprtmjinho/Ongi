@@ -191,6 +191,9 @@ class _MedicineTypeSelectorWidgetState
                     await actions.showMedicineMealDialog(
                       context,
                       _model.textController.text,
+                      null,
+                      false,
+                      null,
                       widget.onApiComplete
                     );
                   }

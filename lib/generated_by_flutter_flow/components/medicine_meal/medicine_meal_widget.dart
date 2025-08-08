@@ -6,6 +6,7 @@ import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
@@ -17,9 +18,14 @@ class MedicineMealWidget extends StatefulWidget {
   const MedicineMealWidget({
     super.key,
     required this.name,
-    required this.onApiComplete
+    required this.onApiComplete,
+    this.id,
+    required this.edit,
+    this.data,
   });
-
+  final MedicineMealInfoStruct? data;
+  final bool edit;
+  final int? id;
   final String? name;
 
   @override
@@ -39,7 +45,25 @@ class _MedicineMealWidgetState extends State<MedicineMealWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => MedicineMealModel());
-
+    SchedulerBinding.instance.addPostFrameCallback((_) async {
+      if (widget.data != null){
+        _model.mealState =
+        widget!.data?.before == true ? MealState.before : MealState.after;
+        safeSetState(() {});
+        if (widget!.data?.breakfast == true) {
+          _model.addToTimeState(TimeState.Breakfast);
+          safeSetState(() {});
+        }
+        if (widget!.data?.lunch == true) {
+          _model.addToTimeState(TimeState.Lunch);
+          safeSetState(() {});
+        }
+        if (widget!.data?.dinner == true) {
+          _model.addToTimeState(TimeState.Dinner);
+          safeSetState(() {});
+        }
+      }
+    });
     _model.textController ??= TextEditingController(text: widget!.name);
     _model.textFieldFocusNode ??= FocusNode();
   }
@@ -92,7 +116,7 @@ class _MedicineMealWidgetState extends State<MedicineMealWidget> {
                   controller: _model.textController,
                   focusNode: _model.textFieldFocusNode,
                   autofocus: false,
-                  readOnly: true,
+                  readOnly: widget!.data == null,
                   obscureText: false,
                   decoration: InputDecoration(
                     isDense: true,
@@ -703,17 +727,25 @@ class _MedicineMealWidgetState extends State<MedicineMealWidget> {
                         hoverColor: Colors.transparent,
                         highlightColor: Colors.transparent,
                         onTap: () async {
-                          if ((_model.mealState != MealState.None) &&
-                              (_model.timeState.isNotEmpty)) {
-                            await actions.saveMedicineMeal(
-                              context,
-                              widget!.name!,
-                              _model.timeState.toList(),
-                              _model.mealState!,
-                              widget.onApiComplete
-                            );
-                            Navigator.pop(context);
-                          }
+                            if (_model.textController.text.trim().isEmpty) return;
+                            if(widget.edit){
+                              await actions.editMedicineMeal(
+                                  context,
+                                  _model.textController.text,
+                                  widget!.id!,
+                                  _model.timeState.toList(),
+                                  _model.mealState!,
+                                  widget.onApiComplete
+                              );
+                            }else {
+                              await actions.saveMedicineMeal(
+                                  context,
+                                  widget!.name!,
+                                  _model.timeState.toList(),
+                                  _model.mealState!,
+                                  widget.onApiComplete
+                              );
+                            }
                         },
                         child: Container(
                           width: 100,

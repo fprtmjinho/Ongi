@@ -158,13 +158,15 @@ class HelperScheduleController extends IController {
           );
         });
   }
-  Future showMedicineMealDialog(BuildContext context, String name, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
-    Navigator.pop(context);
+  Future showMedicineMealDialog(BuildContext context, String name, int? id, bool edit, MedicineMealInfoStruct? data, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
+    if(!edit){
+      Navigator.pop(context);
+    }
     await showDialog(
         context: context,
         builder: (BuildContext context) {
           return Dialog(
-              child: MedicineMealWidget(name: name, onApiComplete: onApiComplete)
+              child: MedicineMealWidget(name: name, data: data, id: id, edit: edit, onApiComplete: onApiComplete)
           );
         });
   }
@@ -238,8 +240,59 @@ class HelperScheduleController extends IController {
       //TODO : reissue or login page
     }
   }
-  Future editMedicine(BuildContext context, MedicineInfoStruct data) async {
+  Future editMedicineMeal(BuildContext context, String name, int id, List<TimeState> timeState, MealState mealState, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
+    String uri = 'https://ongissu.shop/medications/meal-based/';
+    uri = uri + id.toString();
+    var intakeTiming = "";
+    switch (mealState){
+      case MealState.after:
+        intakeTiming = "AFTER_MEAL";
+        break;
+      case MealState.before:
+        intakeTiming = "BEFORE_MEAL";
+        break;
+      case MealState.None:
+      // TODO: Handle this case.
+        throw UnimplementedError();
+    }
+    List<String> mealTypeList = [];
+    timeState.forEach((data){
+      if (data == TimeState.Breakfast){
+        mealTypeList.add("BREAKFAST");
+      }else if(data == TimeState.Lunch){
+        mealTypeList.add("LUNCH");
+      }else if(data == TimeState.Dinner){
+        mealTypeList.add("DINNER");
+      }
+    });
+    var timing = getController<UserController>().alertMax;
 
+    final dio = Dio();
+    final accessToken = await getController<TokenController>().getAccessToken(context, VoiceRecord);
+
+    final response = await dio.put(
+      uri,
+      data: {
+        "medicationName": name,
+        "intakeTiming": intakeTiming,
+        "mealTypes": mealTypeList,
+        "remindAfterMinutes": int.parse(timing!),
+      },
+      options: Options(
+        headers: {
+          'Authorization': 'Bearer $accessToken',
+          'Content-Type': 'application/json',
+        },
+      ),
+    );
+
+    if (response.statusCode == 204) {
+      await apiAllUserSchedule(context);
+      onApiComplete(mealTimeBox, medicineInfo);
+      Navigator.pop(context);
+    } else if (response.statusCode == 404){
+      // TODO : reissue or loginPage
+    }
   }
   Future deleteMedicine(BuildContext context, MedicineInfoStruct data, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async {
     String uri = 'https://ongissu.shop/medications/';
