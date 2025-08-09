@@ -91,33 +91,70 @@ class _MealTimePickerState extends State<MealTimePicker> {
                     ),
                     style: const TextStyle(color: Colors.black),
                   ),
-                  // Time Picker
+                  // Time Picker (Custom)
                   Padding(
                     padding: EdgeInsetsDirectional.fromSTEB(0, 8, 0, 0),
-                    child:
-                    CupertinoTheme(
-                      data: const CupertinoThemeData(
-                        textTheme: CupertinoTextThemeData(
-                          dateTimePickerTextStyle: TextStyle(
-                            color: Colors.white, // ← 여기 색을 원하는 색으로 설정
-                            fontSize: 22,
+                    child: SizedBox(
+                      height: 216,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          // Hours
+                          Expanded(
+                            child: CupertinoPicker(
+                              scrollController: FixedExtentScrollController(initialItem: selectedDuration.inHours),
+                              itemExtent: 40,
+                              onSelectedItemChanged: (index) {
+                                setState(() {
+                                  selectedDuration = Duration(
+                                    hours: index,
+                                    minutes: selectedDuration.inMinutes % 60,
+                                    seconds: selectedDuration.inSeconds % 60,
+                                  );
+                                });
+                              },
+                              children: List.generate(24, (i) => Center(child: Text('$i시'))),
+                            ),
                           ),
-                        ),
-                      ),
-                      child: SizedBox(
-                        height: 216,
-                        child: CupertinoTimerPicker(
-                          mode: CupertinoTimerPickerMode.hms,
-                          initialTimerDuration: selectedDuration,
-                          onTimerDurationChanged: (Duration newDuration) {
-                            setState(() {
-                              selectedDuration = newDuration;
-                            });
-                          },
-                        ),
+                          // Minutes
+                          Expanded(
+                            child: CupertinoPicker(
+                              scrollController: FixedExtentScrollController(initialItem: selectedDuration.inMinutes % 60),
+                              itemExtent: 40,
+                              onSelectedItemChanged: (index) {
+                                setState(() {
+                                  selectedDuration = Duration(
+                                    hours: selectedDuration.inHours,
+                                    minutes: index,
+                                    seconds: selectedDuration.inSeconds % 60,
+                                  );
+                                });
+                              },
+                              children: List.generate(60, (i) => Center(child: Text('$i분'))),
+                            ),
+                          ),
+                          // Seconds
+                          Expanded(
+                            child: CupertinoPicker(
+                              scrollController: FixedExtentScrollController(initialItem: selectedDuration.inSeconds % 60),
+                              itemExtent: 40,
+                              onSelectedItemChanged: (index) {
+                                setState(() {
+                                  selectedDuration = Duration(
+                                    hours: selectedDuration.inHours,
+                                    minutes: selectedDuration.inMinutes % 60,
+                                    seconds: index,
+                                  );
+                                });
+                              },
+                              children: List.generate(60, (i) => Center(child: Text('$i초'))),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
+
                   const SizedBox(height: 16),
                   // Button Row
                   Row(
