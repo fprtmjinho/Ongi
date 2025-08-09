@@ -5075,9 +5075,9 @@ class _SignupWidgetState extends State<SignupWidget> {
                                                   Duration(milliseconds: 300),
                                                   curve: Curves.ease,
                                                 );
+                                                safeSetState(() {});
                                               }
 
-                                              safeSetState(() {});
                                             },
                                             child: wrapWithModel(
                                               model: _model.orangeButtonModel5,
