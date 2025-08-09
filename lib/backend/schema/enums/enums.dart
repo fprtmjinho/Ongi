@@ -15,3 +15,4 @@ export 'meal_type.dart';
 export 'meal_state.dart';
 export 'alarm_type.dart';
 export 'record_state.dart';
+export 'reason_state.dart';
