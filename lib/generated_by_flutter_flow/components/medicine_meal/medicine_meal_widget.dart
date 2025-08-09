@@ -746,6 +746,7 @@ class _MedicineMealWidgetState extends State<MedicineMealWidget> {
                                   widget.onApiComplete
                               );
                             }
+                            Navigator.pop(context);
                         },
                         child: Container(
                           width: 100,
