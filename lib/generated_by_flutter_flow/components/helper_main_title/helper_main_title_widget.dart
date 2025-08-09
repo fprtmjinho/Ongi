@@ -215,7 +215,8 @@ class _HelperMainTitleWidgetState extends State<HelperMainTitleWidget> {
               ],
             ),
           ),
-          if (widget!.page == EHelperMainPageTap.Home)
+          if(false)
+          // if (widget!.page == EHelperMainPageTap.Home)
             Align(
               alignment: AlignmentDirectional(1, -1),
               child: FlutterFlowIconButton(
