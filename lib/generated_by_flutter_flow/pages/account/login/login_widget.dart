@@ -53,9 +53,11 @@ class _LoginWidgetState extends State<LoginWidget> {
       onTap: () {
         FocusScope.of(context).unfocus();
         FocusManager.instance.primaryFocus?.unfocus();
+        setState(() {});
       },
       child: Scaffold(
         key: scaffoldKey,
+        resizeToAvoidBottomInset: true,
         backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
         body: SafeArea(
           top: true,
