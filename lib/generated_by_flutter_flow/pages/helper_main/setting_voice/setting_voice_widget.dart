@@ -78,7 +78,7 @@ class _SettingVoiceWidgetState extends State<SettingVoiceWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
-                            context.pop();
+                            Navigator.pop(context);
                           },
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(8),
