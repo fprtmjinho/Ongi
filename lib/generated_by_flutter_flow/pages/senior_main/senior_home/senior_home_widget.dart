@@ -11,8 +11,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:provider/provider.dart';
 
 import 'senior_home_model.dart';
 export 'senior_home_model.dart';
@@ -24,12 +24,14 @@ class SeniorHomeWidget extends StatefulWidget {
     required this.second,
     required this.addition,
     required this.sound,
+    required this.itemList,
   });
 
   final SeniorHomeStruct? first;
   final SeniorHomeStruct? second;
   final int? addition;
   final String? sound;
+  final List<SeniorHomeStruct>? itemList;
 
   static String routeName = 'senior_home';
   static String routePath = '/seniorHome';
@@ -50,10 +52,14 @@ class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
 
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
+      _model.first = widget!.first;
+      _model.second = widget!.second;
+      _model.itemList = widget!.itemList!.toList().cast<SeniorHomeStruct>();
+      safeSetState(() {});
       await actions.startAlarmChecker(
         context,
       );
-      print("sound: ${widget.sound!}");
+      while (FFAppState().isAlarm) {
         _model.soundPlayer ??= AudioPlayer();
         if (_model.soundPlayer!.playing) {
           await _model.soundPlayer!.stop();
@@ -72,13 +78,14 @@ class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
         } catch (e) {
           print('오디오 재생 중 오류 발생: $e');
         }
+      }
     });
   }
 
   @override
   void dispose() {
     _model.dispose();
-    _model.soundPlayer?.dispose();
+
     super.dispose();
   }
 
@@ -175,7 +182,7 @@ class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
                                   text: TextSpan(
                                     children: [
                                       TextSpan(
-                                        text: widget!.first!.name,
+                                        text: _model.first!.name,
                                         style: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
@@ -265,7 +272,7 @@ class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
                                   text: TextSpan(
                                     children: [
                                       TextSpan(
-                                        text: widget!.first!.name,
+                                        text: _model!.first!.name,
                                         style: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
@@ -378,7 +385,7 @@ class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
                                     padding: EdgeInsetsDirectional.fromSTEB(
                                         0, 10, 0, 10),
                                     child: Text(
-                                      widget.first!.time,
+                                      'time',
                                       textAlign: TextAlign.center,
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
@@ -416,8 +423,13 @@ class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
                                   MainAxisAlignment.spaceBetween,
                                   children: [
                                     FFButtonWidget(
-                                      onPressed: () {
-                                        print('Button pressed ...');
+                                      onPressed: () async {
+                                        _model.first =
+                                            widget!.itemList![1];
+                                        _model.second =
+                                            widget!.itemList![2];
+                                        _model.removeAtIndexFromItemList(0);
+                                        safeSetState(() {});
                                       },
                                       text: '확인',
                                       options: FFButtonOptions(
@@ -628,7 +640,7 @@ class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
                                                     ),
                                                   ),
                                                   TextSpan(
-                                                    text: widget!.second!.name,
+                                                    text: _model!.second!.name,
                                                     style: FlutterFlowTheme.of(
                                                         context)
                                                         .bodyMedium
@@ -686,7 +698,7 @@ class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
                                               ),
                                             ),
                                             Text(
-                                              widget.second!.time,
+                                              'time ',
                                               style: FlutterFlowTheme.of(
                                                   context)
                                                   .bodyMedium
@@ -768,7 +780,7 @@ class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
                                                     ),
                                                   ),
                                                   TextSpan(
-                                                    text: widget!.addition!
+                                                    text: _model!.itemList.length
                                                         .toString(),
                                                     style: FlutterFlowTheme.of(
                                                         context)

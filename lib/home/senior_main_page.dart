@@ -79,7 +79,7 @@ class _SeniorMainPageState extends State<SeniorMainPageView> {
         }
         var second = data.length < 2 ? null : data[1];
         var addition = getController<SeniorHomeController>().seniorData.length-2 >= 0 ? getController<SeniorHomeController>().seniorData.length-2 : 0;
-        _child = SeniorHomeWidget(first: first, second: second, addition: addition, sound: voice);
+        _child = SeniorHomeWidget(first: first, second: second, addition: addition, sound: voice, itemList: data,);
         break;
       case 2:
         userData = getController<UserController>().getUserData();
@@ -104,9 +104,11 @@ class _SeniorMainPageState extends State<SeniorMainPageView> {
         items: [
           BottomNavigationBarItem(
             backgroundColor: Colors.white,
-            icon: SvgPicture.asset("assets/images/nav_schedule_off.svg"),
-            activeIcon: SvgPicture.asset("assets/images/nav_schedule_on.svg"),
-            label: '스케줄',
+            // icon: SvgPicture.asset("assets/images/nav_schedule_off.svg"),
+            // activeIcon: SvgPicture.asset("assets/images/nav_schedule_on.svg"),
+            icon : SvgPicture.asset("assets/images/heart_off.svg"),
+            activeIcon : SvgPicture.asset("assets/images/heart_on.svg"),
+            label: '건강관리',
           ),
           BottomNavigationBarItem(
             backgroundColor: Colors.white,
