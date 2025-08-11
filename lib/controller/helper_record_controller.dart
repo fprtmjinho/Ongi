@@ -104,11 +104,11 @@ class HelperRecordController  extends IController {
         context, request,
         response_get_today_schedule.GetTodayUserSchedule.fromJson);
     if(response.statusCode == 200){
-
-    }else if(response.statusCode == 404){
       initNotData();
-      saveDateMealSchedule(response.body!.data!.userMealScheduleList!);
-      saveDateMedicineSchedule(response.body!.data!.userMedicationScheduleList);
+      saveDateMealSchedule(response.body!.data!.userMealScheduleList ?? []);
+      saveDateMedicineSchedule(response.body!.data!.userMedicationScheduleList ?? []);
+    }else if(response.statusCode == 404){
+
     }
   }
   void saveDateMealSchedule(List<response_get_today_schedule.UserMealSchedule> data){

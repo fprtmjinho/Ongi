@@ -24,7 +24,7 @@ class GetTodayUserSchedule extends ResponseBody {
 @JsonSerializable()
 class Result {
   ////////////////////////////////////////////////////////////////////////////
-  final List<UserMedicationSchedule> userMedicationScheduleList;
+  final List<UserMedicationSchedule>? userMedicationScheduleList;
   final List<UserMealSchedule>? userMealScheduleList;
   ////////////////////////////////////////////////////////////////////////////
 

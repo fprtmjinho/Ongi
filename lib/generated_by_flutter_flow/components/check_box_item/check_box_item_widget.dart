@@ -141,7 +141,7 @@ class _CheckBoxItemWidgetState extends State<CheckBoxItemWidget> {
               ),
             ],
           ),
-          if (widget!.checkBoxItem?.reason != ' ')
+          if (widget!.checkBoxItem?.reason != ' ' && widget!.checkBoxItem?.reason != null)
             Padding(
               padding: EdgeInsetsDirectional.fromSTEB(45, 0, 0, 0),
               child: Text(

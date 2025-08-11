@@ -73,7 +73,7 @@ class SeniorHomeController extends IController{
         response_get_today_schedule.GetTodayUserSchedule.fromJson);
     if (response.statusCode == 200) {
       saveTodayMealSchedule(response.body!.data!.userMealScheduleList!);
-      saveTodayMedicineSchedule(response.body!.data!.userMedicationScheduleList);
+      saveTodayMedicineSchedule(response.body!.data!.userMedicationScheduleList!);
     } else if (response.statusCode == 404) {
       // TODO : reissue or login page
     }

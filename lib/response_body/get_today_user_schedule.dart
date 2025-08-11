@@ -6,7 +6,7 @@ import '../api/api_util.dart';
 class GetTodayUserSchedule {}
 
 @ResponseBodyGenerate(fields: [
-  Field('List<UserMedicationSchedule>', 'userMedicationScheduleList'),
+  Field('List<UserMedicationSchedule>?', 'userMedicationScheduleList'),
   Field('List<UserMealSchedule>?', 'userMealScheduleList')
 ], isObject: true)
 class Result {}

@@ -128,7 +128,7 @@ class _HelperMainTitleWidgetState extends State<HelperMainTitleWidget> {
                         text: TextSpan(
                           children: [
                             TextSpan(
-                              text: '홍길동',//widget!.name!,
+                              text: widget!.name!,
                               style: FlutterFlowTheme.of(context)
                                   .bodyMedium
                                   .override(

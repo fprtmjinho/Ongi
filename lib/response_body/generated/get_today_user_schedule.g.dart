@@ -21,8 +21,8 @@ Map<String, dynamic> _$GetTodayUserScheduleToJson(
 
 Result _$ResultFromJson(Map<String, dynamic> json) => Result(
   userMedicationScheduleList:
-      (json['userMedicationScheduleList'] as List<dynamic>)
-          .map(
+      (json['userMedicationScheduleList'] as List<dynamic>?)
+          ?.map(
             (e) => UserMedicationSchedule.fromJson(e as Map<String, dynamic>),
           )
           .toList(),

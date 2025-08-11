@@ -44,7 +44,7 @@ class _HelperCustomCalendarState extends State<HelperCustomCalendar> {
   void _loadDataForMonth(DateTime date) async {
     final firstDayOfMonth = DateTime(date.year, date.month, 1);
     final formatted = DateFormat('yyyy-MM-dd').format(firstDayOfMonth); // "2025-07-01"
-    getController<HelperRecordController>().apiMonthUserSchedule(context, formatted);
+    await getController<HelperRecordController>().apiMonthUserSchedule(context, formatted);
     final data = await getController<HelperRecordController>().getMonthUserSchedule();
     setState(() {
       _calendarData = data;
@@ -78,7 +78,7 @@ class _HelperCustomCalendarState extends State<HelperCustomCalendar> {
         _focusedDay = focusedDay;
         _loadDataForMonth(focusedDay); // 달 이동 시 데이터 다시 로드
       },
-      onDaySelected: (selectedDay, focusedDay) {
+      onDaySelected: (selectedDay, focusedDay) async {
         setState(() {
           _selectedDay = selectedDay;
           _focusedDay = focusedDay;
@@ -86,9 +86,11 @@ class _HelperCustomCalendarState extends State<HelperCustomCalendar> {
         final formattedDate = DateFormat('yyyy. MM. dd').format(selectedDay);
         final firstDayOfMonth = DateTime(selectedDay.year,selectedDay.month, selectedDay.day);
         final formatted = DateFormat('yyyy-MM-dd').format(firstDayOfMonth);
-        getController<HelperRecordController>().apiDateUserSchedule(context, formatted);
+        await getController<HelperRecordController>().apiDateUserSchedule(context, formatted);
         var meal = getController<HelperRecordController>().mealState;
         var medicineState = getController<HelperRecordController>().medicineState;
+        print(meal.length);
+        print(medicineState.length);
         var userData = getController<UserController>().getUserData();
         var data = HelperHomeStruct(userData: userData, seniorMealState: meal, seniorMedicineState: medicineState);
         var detailData = HelperRecordDetailStruct(data: data, date: formattedDate);
