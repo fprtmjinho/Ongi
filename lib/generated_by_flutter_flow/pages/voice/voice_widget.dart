@@ -50,18 +50,19 @@ class _VoiceWidgetState extends State<VoiceWidget> {
   }
 
   Future initRecorder() async {
-    var statu = await Permission.microphone.status;
-    print('현재 마이크 권한 상태: $statu');
-    if (!statu.isGranted) {
-      statu = await Permission.microphone.request();
-      print('요청 후 권한 상태: $statu');
-    }
+    print('권한 요청 시작');
+    var status = await Permission.microphone.status;
+    print('현재 권한 상태: $status');
 
-    final status = await Permission.microphone.request();
-
-    if (status != PermissionStatus.granted) {
-      throw 'Microphone permission not granted';
+    if (!status.isGranted) {
+      status = await Permission.microphone.request();
+      print('권한 요청 결과: $status');
     }
+    // final status = await Permission.microphone.request();
+    //
+    // if (status != PermissionStatus.granted) {
+    //   throw 'Microphone permission not granted';
+    // }
 
     try {
       await recorder.openRecorder();
