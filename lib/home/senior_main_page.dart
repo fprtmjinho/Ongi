@@ -52,9 +52,15 @@ class _SeniorMainPageState extends State<SeniorMainPageView> {
   void onTabTapped(int index) async {
     switch (index) {
       case 0:
+        setState(() {
+          _child = SeniorHealthWidget(aiString: '걸음 수 분석 중...');
+          _currentIndex = index;
+        });
         var step = await getCurrentStepCountOnce() ?? 0;
         var aiData = await getController<StepCounterController>().getStepAI(context, step);
-        _child = SeniorHealthWidget(aiString: aiData?.comment ?? '');
+        setState(() {
+          _child = SeniorHealthWidget(aiString: aiData?.comment ?? '');
+        });
         // userData = getController<UserController>().getUserData();
         // await getController<SeniorHomeController>().apiTodayUserSchedule(context);
         // var meal = getController<SeniorHomeController>().mealState;

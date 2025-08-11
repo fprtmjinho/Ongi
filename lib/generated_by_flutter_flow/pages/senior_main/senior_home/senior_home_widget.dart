@@ -65,7 +65,7 @@ class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
       await actions.startAlarmChecker(
         context,
       );
-      while (FFAppState().isAlarm) {
+      if (FFAppState().isAlarm) {
         _model.soundPlayer ??= AudioPlayer();
         if (_model.soundPlayer!.playing) {
           await _model.soundPlayer!.stop();

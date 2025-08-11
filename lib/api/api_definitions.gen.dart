@@ -56,6 +56,7 @@ Map<Type, HttpMethod> apiMethodMap = {
   GetTodayUserSchedule: HttpMethod.GET,
   GetMonthUserSchedule: HttpMethod.GET,
   GetDateUserSchedule: HttpMethod.GET,
+  GetStepAI: HttpMethod.POST,
 };
 
 Map<Type, String> apiEndPointMap = {
@@ -103,4 +104,5 @@ Map<Type, String> apiEndPointMap = {
   GetTodayUserSchedule: "/user-schedule/today",
   GetMonthUserSchedule: "/user-schedule/by-range",
   GetDateUserSchedule: "/user-schedule/by-date",
+  GetStepAI: "/ai/generate/feedback",
 };

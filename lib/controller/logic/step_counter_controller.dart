@@ -1,9 +1,27 @@
+import 'package:flutter/material.dart';
+import 'package:ongi/api/api_definitions.dart';
+import 'package:ongi_network/network.dart';
+
 import '../../state/account_type.dart';
 import '../controller_manager.dart';
 import 'package:flutter/services.dart';
 
-class StepCounterController extends IController{
+import '../../request_body/generated/get_step_ai.dart' as request_get_ai;
+import '../../response_body/generated/get_step_ai.dart' as response_get_ai;
 
+class StepCounterController extends IController{
+  Future<response_get_ai.Result?> getStepAI(BuildContext context, int step) async {
+    var request = Request(
+        GetStepAI, request_get_ai.GetStepAi(todayWalkCount: step));
+    var response = await sendHttp(
+        context, request,
+        response_get_ai.GetStepAi.fromJson);
+    if (response.statusCode == 200){
+      return response.body!.data;
+    }else {
+      return null;
+    }
+  }
 }
 
 class StepCounter {

@@ -133,3 +133,6 @@ class GetMonthUserSchedule {}
 
 @APIGenerate(HttpMethod.GET, "/user-schedule/by-date")
 class GetDateUserSchedule {}
+
+@APIGenerate(HttpMethod.POST, "/ai/generate/feedback")
+class GetStepAI {}

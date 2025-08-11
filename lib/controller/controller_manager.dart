@@ -2,6 +2,7 @@ import 'package:ongi/controller/helper_home_controller.dart';
 import 'package:ongi/controller/helper_record_controller.dart';
 import 'package:ongi/controller/helper_schedule_controller.dart';
 import 'package:ongi/controller/logic/alarm_controller.dart';
+import 'package:ongi/controller/logic/step_counter_controller.dart';
 import 'package:ongi/controller/logic/token_controller.dart';
 import 'package:ongi/controller/senior_home_controller.dart';
 
@@ -19,6 +20,7 @@ void registerController(){
   ControllerManager.registerController(HelperScheduleController());
   ControllerManager.registerController(MyInfoController());
   ControllerManager.registerController(SeniorHomeController());
+  ControllerManager.registerController(StepCounterController());
 }
 
 Future<void> initController() async {
