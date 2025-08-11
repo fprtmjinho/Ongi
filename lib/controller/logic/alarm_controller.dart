@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -11,6 +12,7 @@ import 'package:ongi/controller/senior_home_controller.dart';
 import 'package:ongi_network/network.dart';
 import 'package:http_parser/http_parser.dart';
 import 'package:dio/dio.dart';
+import 'package:path_provider/path_provider.dart';
 
 
 import '../../app_state.dart';
@@ -81,18 +83,26 @@ class AlarmController extends IController{
 
     }
   }
-  Future saveVoice(BuildContext context, Uint8List filePath) async{
+  Future saveVoice(BuildContext context, Uint8List bytes) async{
     final uri = 'https://ongissu.shop/user/voice/record';
 
     final dio = Dio();
     final accessToken = await getController<TokenController>().getAccessToken(context, VoiceRecord);
+    // 1. Uint8List → 파일로 저장
+    final tempDir = await getTemporaryDirectory();
+    final filePath = '${tempDir.path}/record.mp3';
+    final file = File(filePath);
+    await file.writeAsBytes(bytes, flush: true); // flush: true로 디스크에 확실히 저장
+
+    // 2. 파일로 FormData 생성
     final formData = FormData.fromMap({
-      'file': MultipartFile.fromBytes(
+      'file': await MultipartFile.fromFile(
         filePath,
         filename: 'record.mp3',
-        contentType: MediaType('audio', 'mpeg'), // 예: mp3면 mpeg
+        contentType: MediaType('audio', 'mpeg'),
       ),
     });
+
 
     final response = await dio.post(
       uri,
@@ -128,6 +138,10 @@ class AlarmController extends IController{
 
     if (response.statusCode == 201) {
       print('업로드 성공');
+    } else if (response.statusCode == 404){
+
+    } else if (response.statusCode == 500){
+
     } else {
       print('업로드 실패: ${response.statusCode}');
     }
