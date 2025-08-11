@@ -49,6 +49,7 @@ dependencies:
   just_audio: ^0.9.36
   permission_handler: ^11.0.0
   flutter_sound: ^9.2.13
+  image_picker: ^0.8.7+4
 
   flutter_dotenv: ^5.0.2
   http: ^0.13.6

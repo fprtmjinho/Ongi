@@ -1,3 +1,7 @@
+import 'dart:io';
+
+import 'package:image_picker/image_picker.dart';
+
 import '/backend/schema/enums/enums.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -47,6 +51,18 @@ class _HelperMainTitleWidgetState extends State<HelperMainTitleWidget> {
     _model.maybeDispose();
 
     super.dispose();
+  }
+  final ImagePicker _picker = ImagePicker();
+  File? _imageFile;
+
+  Future<void> _openCamera() async {
+    final XFile? pickedFile = await _picker.pickImage(source: ImageSource.camera);
+
+    if (pickedFile != null) {
+      setState(() {
+        _imageFile = File(pickedFile.path);
+      });
+    }
   }
 
   @override
@@ -237,7 +253,12 @@ class _HelperMainTitleWidgetState extends State<HelperMainTitleWidget> {
                           focusColor: Colors.transparent,
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
-                          onTap: () async {},
+                          onTap: () async {
+                            _openCamera();
+                            if (_imageFile != null){
+                              print('사진 찍힘');
+                            }
+                          },
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(8),
                             child: Image.asset(
