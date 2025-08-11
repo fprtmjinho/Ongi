@@ -5,11 +5,13 @@ import 'package:ongi/backend/schema/structs/senior_home_struct.dart';
 import 'package:ongi/controller/controller_manager.dart';
 import 'package:ongi/controller/helper_home_controller.dart';
 import 'package:ongi_network/network.dart';
+import 'package:dio/dio.dart';
 
 import '../backend/schema/structs/index.dart';
 import '../flutter_flow/flutter_flow.dart';
 
 import '../response_body/generated/get_today_user_schedule.dart' as response_get_today_schedule;
+import 'logic/token_controller.dart';
 
 class SeniorHomeController extends IController{
   List<SeniorHomeStruct> seniorData = [];
@@ -101,5 +103,69 @@ class SeniorHomeController extends IController{
       String timeStr = schedule.medicationTime!;
       medicineState.add(CheckBoxStruct(id: schedule.scheduleId, checked: schedule.isTaken, name: schedule.medicationName, time: timeStr, reason: " ", none : false));
     });
+  }
+  Future checkSchedule(BuildContext context, SeniorHomeStruct data) async {
+    if (data.type == AlarmType.Meal){
+      checkMealSchedule(context, data);
+    }else if (data.type == AlarmType.Medicine){
+      checkMedicationSchedule(context, data);
+    }
+  }
+  Future checkMealSchedule(BuildContext context, SeniorHomeStruct data) async {
+    String uri = 'https://ongissu.shop/meal-schedules/';
+    uri = uri + data.id.toString();
+    uri = '$uri/status';
+
+    final dio = Dio();
+    final accessToken = await getController<TokenController>().getAccessToken(context, VoiceRecord);
+    final response = await dio.put(
+      uri,
+      data: {
+        "status": true,
+        "reason": ""
+      },
+      options: Options(
+        headers: {
+          'Authorization': 'Bearer $accessToken',
+          'Content-Type': 'application/json',
+        },
+      ),
+    );
+    if (response.statusCode == 200){
+
+    }else if(response.statusCode == 400){
+
+    }else if(response.statusCode == 401){
+
+    }else if(response.statusCode == 404){
+
+    }
+  }
+  Future checkMedicationSchedule(BuildContext context, SeniorHomeStruct data) async {
+    String uri = 'https://ongissu.shop/medication-schedules/';
+    uri = uri + data.id.toString();
+
+    final dio = Dio();
+    final accessToken = await getController<TokenController>().getAccessToken(context, VoiceRecord);
+    final response = await dio.put(
+      uri,
+      data: {
+        "isTaken": true,
+        "notTakenReason": ""
+      },
+      options: Options(
+        headers: {
+          'Authorization': 'Bearer $accessToken',
+          'Content-Type': 'application/json',
+        },
+      ),
+    );
+    if (response.statusCode == 200){
+
+    }else if (response.statusCode == 403){
+
+    }else if (response.statusCode == 404){
+
+    }
   }
 }

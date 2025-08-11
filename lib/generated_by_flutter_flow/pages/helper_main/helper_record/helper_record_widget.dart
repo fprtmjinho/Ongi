@@ -55,7 +55,7 @@ class _HelperRecordWidgetState extends State<HelperRecordWidget> {
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
+        backgroundColor: Color(0xf7f7f7),
         body: SafeArea(
           top: true,
           child: Container(

@@ -126,7 +126,7 @@ class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
+        backgroundColor: Color(0xf7f7f7),
         body: SafeArea(
           top: true,
           child: Container(
@@ -450,11 +450,12 @@ class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
                                   children: [
                                     FFButtonWidget(
                                       onPressed: () async {
-                                        _model.first =
-                                            widget!.itemList![1];
-                                        _model.second =
-                                            widget!.itemList![2];
-                                        _model.removeAtIndexFromItemList(0);
+                                        await actions.checkSchedule(context, _model.first!);
+                                        _model.first = widget.itemList!.length < 1 ? null : widget!.itemList![1];
+                                        _model.second = widget.itemList!.length < 2 ? null : widget!.itemList![1];
+                                        if (_model.itemList.length >= 1){
+                                          _model.removeAtIndexFromItemList(0);
+                                        }
                                         safeSetState(() {});
                                       },
                                       text: '확인',

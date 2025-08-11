@@ -70,7 +70,7 @@ class _HelperScheduleWidgetState extends State<HelperScheduleWidget> {
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
+        backgroundColor: Color(0xf7f7f7),
         body: SafeArea(
           top: true,
           child: Container(

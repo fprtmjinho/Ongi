@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:ongi/controller/helper_schedule_controller.dart';
 import 'package:ongi/controller/logic/alarm_controller.dart';
+import 'package:ongi/controller/senior_home_controller.dart';
 
 import '../../backend/schema/enums/enums.dart';
 import '../../backend/schema/structs/index.dart';
@@ -48,4 +49,7 @@ Future deleteMeal(BuildContext context, int id, void Function(List<MealTimeBoxSt
 }
 Future startAlarmChecker(BuildContext context) async {
   getController<AlarmController>().startAlarmChecker(context);
+}
+Future checkSchedule(BuildContext context, SeniorHomeStruct data) async {
+  await getController<SeniorHomeController>().checkSchedule(context, data);
 }
