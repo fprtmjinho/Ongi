@@ -1,25 +1,21 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:ongi/controller/logic/alarm_controller.dart';
+import 'package:ongi/controller/logic/step_counter_controller.dart';
 import 'package:ongi/controller/senior_home_controller.dart';
-import 'package:ongi/generated_by_flutter_flow/pages/helper_main/helper_home/helper_home_widget.dart';
-import 'package:ongi/generated_by_flutter_flow/pages/helper_main/helper_record/helper_record_widget.dart';
-import 'package:ongi/generated_by_flutter_flow/pages/helper_main/helper_schedule/helper_schedule_widget.dart';
 import 'package:ongi/generated_by_flutter_flow/pages/senior_main/senior_health/senior_health_widget.dart';
 import 'package:ongi/generated_by_flutter_flow/pages/senior_main/senior_home/senior_home_widget.dart';
-import 'package:ongi/generated_by_flutter_flow/pages/senior_main/senior_schedule/senior_schedule_widget.dart';
 import 'package:ongi/generated_by_flutter_flow/pages/senior_main/senior_setting/senior_setting_widget.dart';
+import 'package:pedometer/pedometer.dart';
 
 import '../backend/schema/enums/enums.dart';
 import '../backend/schema/structs/index.dart';
-import 'package:ongi/controller/my_info_controller.dart';
 
 import '../controller/controller_manager.dart';
-import '../controller/helper_home_controller.dart';
 import '../controller/user_controller.dart';
-import '../custom_code/actions/index.dart';
 
 
 String buildS3Url({
@@ -41,7 +37,7 @@ class SeniorMainPageView extends StatefulWidget {
 }
 
 class _SeniorMainPageState extends State<SeniorMainPageView> {
-  int _currentIndex = 0;
+  int _currentIndex = 1;
   late UserDataStruct userData;
   late Widget _child;
 
@@ -56,8 +52,9 @@ class _SeniorMainPageState extends State<SeniorMainPageView> {
   void onTabTapped(int index) async {
     switch (index) {
       case 0:
-        var data = SeniorHealthStruct(medicine: "medicine", behavior: "behavior", medicineImage: "medicineImage", behaviorImage: "behaviorImage");
-        _child = SeniorHealthWidget(data: data);
+        var step = await getCurrentStepCountOnce() ?? 0;
+        var aiData = await getController<StepCounterController>().getStepAI(context, step);
+        _child = SeniorHealthWidget(aiString: aiData?.comment ?? '');
         // userData = getController<UserController>().getUserData();
         // await getController<SeniorHomeController>().apiTodayUserSchedule(context);
         // var meal = getController<SeniorHomeController>().mealState;
@@ -106,25 +103,45 @@ class _SeniorMainPageState extends State<SeniorMainPageView> {
             backgroundColor: Colors.white,
             // icon: SvgPicture.asset("assets/images/nav_schedule_off.svg"),
             // activeIcon: SvgPicture.asset("assets/images/nav_schedule_on.svg"),
-            icon : SvgPicture.asset("assets/images/heart_off.svg"),
-            activeIcon : SvgPicture.asset("assets/images/heart_on.svg"),
+            icon : SvgPicture.asset("assets/images/senior_heart_off.svg"),
+            activeIcon : SvgPicture.asset("assets/images/senior_heart_on.svg"),
             label: '건강관리',
           ),
           BottomNavigationBarItem(
             backgroundColor: Colors.white,
-            icon: SvgPicture.asset("assets/images/nav_setting_off.svg"),
-            activeIcon: SvgPicture.asset("assets/images/nav_setting_on.svg"),
+            icon: Image.asset("assets/images/senior_home_off.png"),
+            activeIcon: Image.asset("assets/images/senior_home_on.png"),
             label: '홈',
           ),
 
           BottomNavigationBarItem(
             backgroundColor: Colors.white,
-            icon: SvgPicture.asset("assets/images/nav_setting_off.svg"),
-            activeIcon: SvgPicture.asset("assets/images/nav_setting_on.svg"),
+            icon: Image.asset("assets/images/senior_setting_off.png"),
+            activeIcon: Image.asset("assets/images/senior_setting_on.png"),
             label: '설정',
           ),
         ],
       ),
     );
+  }
+  Future<int?> getCurrentStepCountOnce() async {
+    try {
+      final completer = Completer<int>();
+
+      final subscription = Pedometer.stepCountStream.listen(
+            (event) {
+          completer.complete(event.steps);
+        },
+        onError: (error) {
+          completer.completeError(error);
+        },
+      );
+
+      final steps = await completer.future;
+      await subscription.cancel();
+      return steps;
+    } catch (e) {
+      return null;
+    }
   }
 }
