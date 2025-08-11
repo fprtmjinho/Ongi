@@ -1,3 +1,8 @@
+import 'dart:io';
+
+import 'package:pedometer/pedometer.dart';
+import 'package:permission_handler/permission_handler.dart';
+
 import '../../../../app_state.dart';
 import '/backend/schema/enums/enums.dart';
 import '/backend/schema/structs/index.dart';
@@ -42,6 +47,7 @@ class SeniorHomeWidget extends StatefulWidget {
 
 class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
   late SeniorHomeModel _model;
+  bool _permissionGranted = false;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
 
@@ -80,8 +86,28 @@ class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
         }
       }
     });
+    requestMotionPermission();
   }
+  Future<void> requestMotionPermission() async {
+    bool granted = false;
 
+    if (Platform.isIOS) {
+      // iOS는 모션 센서 권한 요청
+      final status = await Permission.sensors.request();
+      granted = status.isGranted;
+    } else if (Platform.isAndroid) {
+      // Android는 활동 인식 권한 요청 (API 29 이상)
+      final status = await Permission.activityRecognition.request();
+      granted = status.isGranted;
+    } else {
+      // 다른 플랫폼은 허용 처리 또는 필요시 별도 구현
+      granted = true;
+    }
+
+    setState(() {
+      _permissionGranted = granted;
+    });
+  }
   @override
   void dispose() {
     _model.dispose();
@@ -182,7 +208,7 @@ class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
                                   text: TextSpan(
                                     children: [
                                       TextSpan(
-                                        text: _model.first!.name,
+                                        text: _model.first?.name ?? '',
                                         style: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
@@ -272,7 +298,7 @@ class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
                                   text: TextSpan(
                                     children: [
                                       TextSpan(
-                                        text: _model!.first!.name,
+                                        text: _model!.first?.name ?? '',
                                         style: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
@@ -640,7 +666,7 @@ class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
                                                     ),
                                                   ),
                                                   TextSpan(
-                                                    text: _model!.second!.name,
+                                                    text: _model!.second?.name ?? '',
                                                     style: FlutterFlowTheme.of(
                                                         context)
                                                         .bodyMedium

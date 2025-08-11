@@ -1,3 +1,5 @@
+import 'package:pedometer/pedometer.dart';
+
 import '../../../../controller/logic/step_counter_controller.dart';
 import '/backend/schema/structs/index.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -29,18 +31,27 @@ class SeniorHealthWidget extends StatefulWidget {
 
 class _SeniorHealthWidgetState extends State<SeniorHealthWidget> {
   late SeniorHealthModel _model;
+  late Stream<StepCount> _stepCountStream;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
     super.initState();
-    StepCounter.startStepUpdates((stepCount) {
-      setState(() {
-        _model.step = stepCount;
-      });
-    });
+    _stepCountStream = Pedometer.stepCountStream;
+    _stepCountStream.listen(onStepCount).onError(onStepCountError);
     _model = createModel(context, () => SeniorHealthModel());
+  }
+  void onStepCount(StepCount event) {
+    setState(() {
+      _model.step = event.steps;
+    });
+  }
+
+  void onStepCountError(error) {
+    setState(() {
+      print('걸음 수 정보를 불러올 수 없습니다.');
+    });
   }
 
   @override
