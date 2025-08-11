@@ -90,7 +90,7 @@ class AlarmController extends IController{
     final accessToken = await getController<TokenController>().getAccessToken(context, VoiceRecord);
     // 1. Uint8List → 파일로 저장
     final tempDir = await getTemporaryDirectory();
-    final filePath = '${tempDir.path}/record.mp3';
+    final filePath = '${tempDir.path}/record.aac';
     final file = File(filePath);
     await file.writeAsBytes(bytes, flush: true); // flush: true로 디스크에 확실히 저장
 
@@ -98,8 +98,8 @@ class AlarmController extends IController{
     final formData = FormData.fromMap({
       'file': await MultipartFile.fromFile(
         filePath,
-        filename: 'record.mp3',
-        contentType: MediaType('audio', 'mpeg'),
+        filename: 'record.aac',  // 파일명도 일치
+        contentType: MediaType('audio', 'aac'),  // mime 타입도 aac로
       ),
     });
 

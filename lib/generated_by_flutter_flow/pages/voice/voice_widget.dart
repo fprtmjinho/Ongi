@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:go_router/go_router.dart';
 import 'package:ongi/controller/controller_manager.dart';
 import 'package:ongi/controller/logic/alarm_controller.dart';
+import 'package:path_provider/path_provider.dart';
 
 import '/backend/schema/enums/enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -49,6 +50,13 @@ class _VoiceWidgetState extends State<VoiceWidget> {
   }
 
   Future initRecorder() async {
+    var statu = await Permission.microphone.status;
+    print('현재 마이크 권한 상태: $statu');
+    if (!statu.isGranted) {
+      statu = await Permission.microphone.request();
+      print('요청 후 권한 상태: $statu');
+    }
+
     final status = await Permission.microphone.request();
 
     if (status != PermissionStatus.granted) {
@@ -69,7 +77,13 @@ class _VoiceWidgetState extends State<VoiceWidget> {
   Future<void> record() async {
     if (!recorder.isRecording) {
       try {
-        await recorder.startRecorder(toFile: 'audio');
+        final dir = await getTemporaryDirectory();
+        final path = '${dir.path}/record.aac';  // .aac 등 iOS에서 호환 잘 되는 확장자 권장
+
+        await recorder.startRecorder(
+            toFile: path,
+          codec: sound.Codec.aacADTS,
+        );
         setState(() {
           isRecording = true;
         });
