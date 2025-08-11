@@ -70,7 +70,7 @@ class _HelperCustomCalendarState extends State<HelperCustomCalendar> {
       focusedDay: _focusedDay,
       calendarFormat: CalendarFormat.month,
       startingDayOfWeek: StartingDayOfWeek.sunday,
-      selectedDayPredicate: (day) => _selectedDay != null && isSameDay(_selectedDay!, day),
+      selectedDayPredicate: (_) => false,
       headerStyle: HeaderStyle(
         formatButtonVisible: false,
       ),
