@@ -313,7 +313,7 @@ class HelperScheduleController extends IController {
       uri,
       data: {
         "medicationName": name,
-        "time": timeList
+        "timeList": timeList
       },
       options: Options(
         headers: {
@@ -324,8 +324,8 @@ class HelperScheduleController extends IController {
     );
 
     if (response.statusCode == 204) {
+      await apiAllUserSchedule(context);
       onApiComplete(mealTimeBox, medicineInfo);
-      Navigator.pop(context);
     } else if (response.statusCode == 403){
       print("권한 없음");
     } else if (response.statusCode == 404){

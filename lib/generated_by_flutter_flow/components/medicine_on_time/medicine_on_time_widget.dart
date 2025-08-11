@@ -386,7 +386,13 @@ class _MedicineOnTimeWidgetState extends State<MedicineOnTimeWidget> {
                         highlightColor: Colors.transparent,
                         onTap: () async {
                           if(widget.edit){
-
+                            actions.editMedicineTime(
+                                context,
+                                _model.textController.text,
+                                widget.id!,
+                                _model.timeList.toList(),
+                                widget.onApiComplete
+                            );
                           } else {
                             await actions.saveMedicineTime(
                                 context,
