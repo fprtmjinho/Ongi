@@ -102,6 +102,10 @@ dependencies:
   flutter_rating_bar: 4.0.1
 # From FlutterFlow #
 
+  #live activity
+  flutter_live_activities: ^0.0.5
+  #딥링크
+  url_launcher: ^6.3.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
