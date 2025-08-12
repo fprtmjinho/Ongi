@@ -28,6 +28,7 @@ import '../response_body/generated/id_duplicate.dart' as response_id_duplicate;
 import '../response_body/generated/find_id.dart' as response_find_id;
 import '../response_body/generated/password_change.dart' as response_password_change;
 import '../response_body/generated/agreements.dart' as response_agreements;
+import 'logic/fcm_controller.dart';
 
 class AccountController extends IController {
   Future<LoginStruct> login(BuildContext context, String? id, String? password,) async {
@@ -62,6 +63,7 @@ class AccountController extends IController {
     if(response.statusCode == 200){
       var tokenData = TokenData(accessToken: response.body!.data!.accessToken!, refreshToken: response.body!.data!.refreshToken!);
       getController<TokenController>().setToken(tokenData);
+      getController<FCMController>().saveToken(context);
       getController<UserController>().alertMax = response.body!.data!.alertMax;
       await getController<UserController>().getUserInfo(context);
       loginState = LoginState.success;
