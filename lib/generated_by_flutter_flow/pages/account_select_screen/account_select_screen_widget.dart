@@ -1,9 +1,3 @@
-import 'dart:io';
-
-import 'package:image_picker/image_picker.dart';
-
-import '../../../controller/controller_manager.dart';
-import '../../../controller/helper_schedule_controller.dart';
 import '/backend/schema/enums/enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -37,19 +31,6 @@ class _AccountSelectScreenWidgetState extends State<AccountSelectScreenWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => AccountSelectScreenModel());
-  }
-  final ImagePicker _picker = ImagePicker();
-  File? _imageFile;
-
-  Future<void> _openCamera() async {
-    final XFile? pickedFile = await _picker.pickImage(source: ImageSource.camera);
-
-    if (pickedFile != null) {
-      setState(() {
-        _imageFile = File(pickedFile.path);
-      });
-      await getController<HelperScheduleController>().sendPicture(context, _imageFile!);
-    }
   }
 
   @override
@@ -274,11 +255,10 @@ class _AccountSelectScreenWidgetState extends State<AccountSelectScreenWidget> {
                                             0, 31, 0, 0),
                                         child: FFButtonWidget(
                                           onPressed: () async {
-                                            _openCamera();
-                                            // await actions.selectAccount(
-                                            //   context,
-                                            //   AccountType.SENIOR,
-                                            // );
+                                            await actions.selectAccount(
+                                              context,
+                                              AccountType.SENIOR,
+                                            );
                                           },
                                           text: '어르신 계정',
                                           options: FFButtonOptions(
