@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ongi/api/api_definitions.dart';
@@ -450,6 +452,37 @@ class HelperScheduleController extends IController {
       Navigator.pop(context);
     }else if(response.statusCode == 404){
       // TODO reissue or login page
+    }
+  }
+  Future sendPicture(BuildContext context, File image) async {
+    final uri = 'https://ongissu.shop/ai/ocr/extract-text';
+
+    final dio = Dio();
+    final accessToken = await getController<TokenController>().getAccessToken(context, VoiceRecord);
+    final formData = FormData.fromMap({
+      'file': await MultipartFile.fromFile(
+        image.path,
+        filename: 'photo.jpg',
+        contentType: MediaType('image', 'jpeg'),
+      ),
+    });
+
+    final fileSize = await image.length(); // 바이트 단위
+    final sizeInMB = fileSize / (1024 * 1024);
+    print('사진 용량: ${sizeInMB.toStringAsFixed(2)} MB');
+    final response = await dio.post(
+      uri,
+      data: formData,
+      options: Options(
+        headers: {
+          'Authorization': 'Bearer $accessToken',
+        },
+      ),
+    );
+    if (response.statusCode == 200) {
+      print('업로드 성공');
+    } else {
+      print('업로드 실패: ${response.statusCode}');
     }
   }
 }

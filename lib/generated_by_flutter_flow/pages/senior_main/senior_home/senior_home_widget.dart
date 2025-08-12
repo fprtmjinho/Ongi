@@ -453,7 +453,7 @@ class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
                                         if(FFAppState().isAlarm){
                                           await actions.confirmNotification(context);
                                           _model.first = widget.itemList!.length < 1 ? null : widget!.itemList![1];
-                                          _model.second = widget.itemList!.length < 2 ? null : widget!.itemList![1];
+                                          _model.second = widget.itemList!.length < 2 ? null : widget!.itemList![2];
                                           if (_model.itemList.length >= 1){
                                             _model.removeAtIndexFromItemList(0);
                                           }
@@ -515,8 +515,11 @@ class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
                                           bool? updated = await getController<SeniorHomeController>().showSeniorAlarmPassDialog(context);
                                           if (updated == true) {
                                             setState(() {
-                                              _model.first = getController<SeniorHomeController>().first;
-                                              _model.second = getController<SeniorHomeController>().second;
+                                              _model.first = widget.itemList!.length < 1 ? null : widget!.itemList![1];
+                                              _model.second = widget.itemList!.length < 2 ? null : widget!.itemList![2];
+                                              if (_model.itemList.length >= 1){
+                                                _model.removeAtIndexFromItemList(0);
+                                              }
                                               FFAppState().isAlarm = false;
                                             });
                                           }

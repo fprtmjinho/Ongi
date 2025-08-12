@@ -1,7 +1,9 @@
 import 'dart:io';
 
 import 'package:image_picker/image_picker.dart';
+import 'package:ongi/controller/helper_schedule_controller.dart';
 
+import '../../../controller/controller_manager.dart';
 import '/backend/schema/enums/enums.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -62,6 +64,7 @@ class _HelperMainTitleWidgetState extends State<HelperMainTitleWidget> {
       setState(() {
         _imageFile = File(pickedFile.path);
       });
+      await getController<HelperScheduleController>().sendPicture(context, _imageFile!);
     }
   }
 
