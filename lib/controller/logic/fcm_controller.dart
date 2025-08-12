@@ -12,13 +12,12 @@ import 'package:ongi_network/network.dart';
 import 'package:ongi_network/request.dart';
 
 import '../../request_body/generated/register_fcm.dart' as request_register_fcm;
-import '../../response_body/generated/register_fcm.dart' as response_register_fcm;
-
+import '../../response_body/generated/register_fcm.dart'
+    as response_register_fcm;
 
 import '../controller_manager.dart';
 
 class FCMController extends IController {
-
   static const androidChannelId = 'Notification';
   static const androidChannelName = 'Notification';
   static const androidChannelDesc = '';
@@ -50,7 +49,9 @@ class FCMController extends IController {
     // Notification Channel을 디바이스에 생성
     final flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
     await flutterLocalNotificationsPlugin
-        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
         ?.createNotificationChannel(androidNotificationChannel);
 
     await flutterLocalNotificationsPlugin.initialize(
@@ -72,18 +73,18 @@ class FCMController extends IController {
           notification.title,
           notification.body,
           const NotificationDetails(
-              android: AndroidNotificationDetails(
-                  androidChannelId,
-                  androidChannelName,
-                  importance: Importance.high
-              ),
-              iOS: DarwinNotificationDetails(
-                presentAlert: true,   // 알림 시 경고 표시
-                presentBadge: true,   // 앱 배지 업데이트
-                presentSound: true,   // 알림 사운드 재생
-                subtitle: 'Subtitle', // 알림의 서브 타이틀
-                sound: 'default',     // 사운드 파일 이름 또는 'default'
-              )
+            android: AndroidNotificationDetails(
+              androidChannelId,
+              androidChannelName,
+              importance: Importance.high,
+            ),
+            iOS: DarwinNotificationDetails(
+              presentAlert: true, // 알림 시 경고 표시
+              presentBadge: true, // 앱 배지 업데이트
+              presentSound: true, // 알림 사운드 재생
+              subtitle: 'Subtitle', // 알림의 서브 타이틀
+              sound: 'default', // 사운드 파일 이름 또는 'default'
+            ),
           ),
           payload: jsonEncode(rm.data),
         );
@@ -99,8 +100,10 @@ class FCMController extends IController {
   }
 
   // 앱이 포그라운드 상태에서 알림을 클릭했을때
-  Future<void> onMessageOpenedAppForeground(NotificationResponse notificationResponse) async {
-    if (notificationResponse.payload != null){
+  Future<void> onMessageOpenedAppForeground(
+    NotificationResponse notificationResponse,
+  ) async {
+    if (notificationResponse.payload != null) {
       await onMessageOpenedApp(jsonDecode(notificationResponse.payload!));
     }
   }
@@ -124,8 +127,7 @@ class FCMController extends IController {
     String? fcmToken;
     try {
       fcmToken = await FirebaseMessaging.instance.getToken();
-    }
-    on FirebaseException catch (e) {
+    } on FirebaseException catch (e) {
       log("[FCMController] FCM Token Exception: ${e.message}");
     }
     final deviceInfo = DeviceInfoPlugin();
@@ -139,12 +141,21 @@ class FCMController extends IController {
     }
     if (fcmToken != null) {
       var request = Request(
-          RegisterFCM, request_register_fcm.RegisterFcm(token: fcmToken, platform: platform, deviceId: ''));
+        RegisterFCM,
+        request_register_fcm.RegisterFcm(
+          token: fcmToken,
+          platform: platform,
+          deviceId: '',
+        ),
+      );
       var response = await sendHttp(
-          context, request, response_register_fcm.RegisterFcm.fromJson);
-      if (response.statusCode == 200){
+        context,
+        request,
+        response_register_fcm.RegisterFcm.fromJson,
+      );
+      if (response.statusCode == 200) {
         print('fcm저장');
-      }else{
+      } else {
         print(response.statusCode);
         print('fcm저장 실패');
       }

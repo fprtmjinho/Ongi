@@ -11,7 +11,8 @@ import 'account_controller.dart';
 import 'my_info_controller.dart';
 import 'user_controller.dart';
 
-void registerController(){
+void registerController() {
+  ControllerManager.registerController(FCMController());
   ControllerManager.registerController(TokenController());
   ControllerManager.registerController(AlarmController());
   ControllerManager.registerController(AccountController());
@@ -22,7 +23,6 @@ void registerController(){
   ControllerManager.registerController(MyInfoController());
   ControllerManager.registerController(SeniorHomeController());
   ControllerManager.registerController(StepCounterController());
-  ControllerManager.registerController(FCMController());
 }
 
 Future<void> initController() async {

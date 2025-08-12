@@ -1,3 +1,4 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ongi/app_initializer.dart';
@@ -13,13 +14,14 @@ import 'models/signup_form_model.dart';
 import 'package:ongi/state/account_type.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
 
-void main() {
+  await Firebase.initializeApp(
+    // options: DefaultFirebaseOptions.currentPlatform
+  );
   runApp(
-    ChangeNotifierProvider(
-      create: (_) => FFAppState(),
-      child: const MyApp(),
-    ),
+    ChangeNotifierProvider(create: (_) => FFAppState(), child: const MyApp()),
   );
 }
 
@@ -31,7 +33,6 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-
   @override
   void initState() {
     super.initState();

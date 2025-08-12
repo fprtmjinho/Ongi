@@ -1,3 +1,4 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:ongi/state/account_type.dart';
@@ -26,8 +27,5 @@ Future<void> initialize({required BuildContext context}) async {
     // if (!consume) {
     //
     // }
-  }
-  else {
-
-  }
+  } else {}
 }
