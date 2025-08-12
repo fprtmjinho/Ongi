@@ -183,7 +183,7 @@ class HelperScheduleController extends IController {
         intakeTiming = "BEFORE_MEAL";
         break;
       case MealState.None:
-        // TODO: Handle this case.
+      // TODO: Handle this case.
         throw UnimplementedError();
     }
     List<String> mealTypeList = [];
@@ -292,7 +292,6 @@ class HelperScheduleController extends IController {
     if (response.statusCode == 204) {
       await apiAllUserSchedule(context);
       onApiComplete(mealTimeBox, medicineInfo);
-      Navigator.pop(context);
     } else if (response.statusCode == 404){
       // TODO : reissue or loginPage
     }
@@ -301,10 +300,14 @@ class HelperScheduleController extends IController {
   // TODO : api Test 해야함
   Future editMedicineTime(BuildContext context, String name, int id, List<MedicineOnTimeInfoStruct> time, void Function(List<MealTimeBoxStruct>, List<MedicineInfoStruct>) onApiComplete) async{
     String uri = 'https://ongissu.shop/medications/fixed-time/';
+    print(id);
     uri = uri + id.toString();
     List<String> timeList = [];
     time.forEach((data){
       timeList.add(DateFormat('HH:mm').format(data.time!));
+    });
+    timeList.forEach((data){
+      print(data);
     });
     final dio = Dio();
     final accessToken = await getController<TokenController>().getAccessToken(context, VoiceRecord);

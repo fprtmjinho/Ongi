@@ -69,8 +69,10 @@ class _SeniorMainPageState extends State<SeniorMainPageView> {
         break;
       case 1:
         await getController<SeniorHomeController>().sortSeniorHomeItem(context);
+        await getController<SeniorHomeController>().getNotification(context);
         var data = getController<SeniorHomeController>().seniorData;
-        var first = data.isEmpty ? null : data[0];
+        // var first = data.isEmpty ? null : data[0];
+        var first = getController<SeniorHomeController>().first;
         List<String> voiceList = [];
         voiceList = getController<AlarmController>().mealVoices;
         final random = Random();
@@ -80,7 +82,8 @@ class _SeniorMainPageState extends State<SeniorMainPageView> {
         }else {
           voice = voiceList[random.nextInt(voiceList.length)];
         }
-        var second = data.length < 2 ? null : data[1];
+        // var second = data.length < 2 ? null : data[1];
+        var second = getController<SeniorHomeController>().second;
         var addition = getController<SeniorHomeController>().seniorData.length-2 >= 0 ? getController<SeniorHomeController>().seniorData.length-2 : 0;
         _child = SeniorHomeWidget(first: first, second: second, addition: addition, sound: voice, itemList: data,);
         break;
