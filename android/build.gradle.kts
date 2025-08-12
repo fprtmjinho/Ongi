@@ -19,3 +19,13 @@ subprojects {
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
 }
+
+buildscript {
+    repositories {
+        google()        // ← 여기 추가
+        mavenCentral()  // ← 여기 추가
+    }
+    dependencies {
+        classpath("com.google.gms:google-services:4.4.0")
+    }
+}

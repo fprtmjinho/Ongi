@@ -145,3 +145,6 @@ class ConfirmNotification {}
 
 @APIGenerate(HttpMethod.POST, "/notification/next/deny")
 class DenyNotification {}
+
+@APIGenerate(HttpMethod.POST, "/devices/register")
+class RegisterFCM {}

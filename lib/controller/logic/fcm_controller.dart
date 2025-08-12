@@ -1,11 +1,19 @@
 import 'dart:convert';
 import 'dart:developer';
+import 'dart:io';
 
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:ongi/api/api_definitions.dart';
+import 'package:ongi_network/network.dart';
 import 'package:ongi_network/request.dart';
+
+import '../../request_body/generated/register_fcm.dart' as request_register_fcm;
+import '../../response_body/generated/register_fcm.dart' as response_register_fcm;
+
 
 import '../controller_manager.dart';
 
@@ -120,13 +128,26 @@ class FCMController extends IController {
     on FirebaseException catch (e) {
       log("[FCMController] FCM Token Exception: ${e.message}");
     }
-    print(fcmToken);
+    final deviceInfo = DeviceInfoPlugin();
+    String platform = '';
+    if (Platform.isAndroid) {
+      final androidInfo = await deviceInfo.androidInfo;
+      platform = 'ANDROID';
+    } else if (Platform.isIOS) {
+      final iosInfo = await deviceInfo.iosInfo;
+      platform = 'IOS';
+    }
     if (fcmToken != null) {
-      // var request = Request(
-      //     FcmSave, request_fcm_save.FcmSave(
-      //     fcmToken: fcmToken!));
-      // var response = await sendHttp(
-      //     context, request, response_fcm_save.FcmSave.fromJson);
+      var request = Request(
+          RegisterFCM, request_register_fcm.RegisterFcm(token: fcmToken, platform: platform, deviceId: ''));
+      var response = await sendHttp(
+          context, request, response_register_fcm.RegisterFcm.fromJson);
+      if (response.statusCode == 200){
+        print('fcm저장');
+      }else{
+        print(response.statusCode);
+        print('fcm저장 실패');
+      }
     }
   }
 }

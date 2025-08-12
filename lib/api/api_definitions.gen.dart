@@ -60,6 +60,7 @@ Map<Type, HttpMethod> apiMethodMap = {
   GetNotification: HttpMethod.GET,
   ConfirmNotification: HttpMethod.POST,
   DenyNotification: HttpMethod.POST,
+  RegisterFCM: HttpMethod.POST,
 };
 
 Map<Type, String> apiEndPointMap = {
@@ -111,4 +112,5 @@ Map<Type, String> apiEndPointMap = {
   GetNotification: "/notification",
   ConfirmNotification: "/notification/next/confirm",
   DenyNotification: "/notification/next/deny",
+  RegisterFCM: "/devices/register",
 };

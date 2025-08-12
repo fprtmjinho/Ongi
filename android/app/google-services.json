@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "915531239544",
+    "project_id": "ongi-bbb67",
+    "storage_bucket": "ongi-bbb67.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:915531239544:android:b6dd181b3c98e10db15d8d",
+        "android_client_info": {
+          "package_name": "com.example.ongi"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA-xsDmcl7nMsFl6dtwl7B6wxr8msbuA8Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
