@@ -4,6 +4,7 @@ import 'package:ongi/backend/schema/enums/enums.dart';
 import 'package:ongi/backend/schema/structs/senior_home_struct.dart';
 import 'package:ongi/controller/controller_manager.dart';
 import 'package:ongi/controller/helper_home_controller.dart';
+import 'package:ongi/generated_by_flutter_flow/components/senior_alarm_pass/senior_alarm_pass_widget.dart';
 import 'package:ongi_network/network.dart';
 import 'package:dio/dio.dart';
 
@@ -132,22 +133,15 @@ class SeniorHomeController extends IController{
       );
       first = item;
       int index = seniorData.indexWhere((data) => data.id == first!.id);
+      print(index);
+      print(seniorData.length);
       if (seniorData.length - 1 > index){
         second = seniorData[index+1];
+      }else {
+        second = null;
       }
     } else if (response.statusCode == 204){
-      final data = response.body!.data!;
-      final now = DateTime.now();
-      final format = DateFormat('HH:mm');
-      final time = format.parse(data.time!);
-      var item = SeniorHomeStruct(
-          id: data.scheduleId!,
-          dateTime: DateTime(now.year, now.month, now.day, time.hour, time.minute),
-          name: data.title!,
-          type: data.type == 'MEAL' ? AlarmType.Meal : AlarmType.Medicine,
-          time: '${data.time!}:00'
-      );
-      first = item;
+      first = null;
       second = null;
     }else if (response.statusCode == 400){
 
@@ -164,12 +158,32 @@ class SeniorHomeController extends IController{
         context, request,
         response_confirm_notification.ConfirmNotification.fromJson);
     if(response.statusCode == 200){
+      final data = response.body!.data!;
+      final now = DateTime.now();
+      final format = DateFormat('HH:mm');
+      final time = format.parse(data.time!);
+      var item = SeniorHomeStruct(
+          id: data.scheduleId!,
+          dateTime: DateTime(now.year, now.month, now.day, time.hour, time.minute),
+          name: data.title!,
+          type: data.type == 'MEAL' ? AlarmType.Meal : AlarmType.Medicine,
+          time: '${data.time!}:00'
+      );
+      first = item;
+      int index = seniorData.indexWhere((data) => data.id == first!.id);
+      if (seniorData.length - 1 > index){
+        second = seniorData[index+1];
+      }else {
+        second = null;
+      }
+    } else if (response.statusCode == 204){
+      first = null;
+      second = null;
+    } else if (response.statusCode == 400){
 
-    }else if (response.statusCode == 400){
+    } else if (response.statusCode == 401){
 
-    }else if (response.statusCode == 401){
-
-    }else if (response.statusCode == 404){
+    } else if (response.statusCode == 404){
 
     }
   }
@@ -180,9 +194,38 @@ class SeniorHomeController extends IController{
         context, request,
         response_confirm_notification.ConfirmNotification.fromJson);
     if(response.statusCode == 200){
-
-    }else if (response.statusCode == 401){
+      final data = response.body!.data!;
+      final now = DateTime.now();
+      final format = DateFormat('HH:mm');
+      final time = format.parse(data.time!);
+      var item = SeniorHomeStruct(
+          id: data.scheduleId!,
+          dateTime: DateTime(now.year, now.month, now.day, time.hour, time.minute),
+          name: data.title!,
+          type: data.type == 'MEAL' ? AlarmType.Meal : AlarmType.Medicine,
+          time: '${data.time!}:00'
+      );
+      first = item;
+      int index = seniorData.indexWhere((data) => data.id == first!.id);
+      if (seniorData.length - 1 > index){
+        second = seniorData[index+1];
+      }else {
+        second = null;
+      }
+    } else if (response.statusCode == 204){
+      first = null;
+      second = null;
+    } else if (response.statusCode == 401){
 
     }
+  }
+  Future<bool?> showSeniorAlarmPassDialog(BuildContext context) async {
+    return showDialog<bool>(
+        context: context,
+        builder: (BuildContext context) {
+          return Dialog(
+              child: SeniorAlarmPassWidget()
+          );
+        });
   }
 }
