@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 54;
+	objectVersion = 70;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -18,7 +18,7 @@
 		D748AA2C2E4B755700FB8E99 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D748AA2B2E4B755700FB8E99 /* WidgetKit.framework */; };
 		D748AA2E2E4B755700FB8E99 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D748AA2D2E4B755700FB8E99 /* SwiftUI.framework */; };
 		D748AA3F2E4B755A00FB8E99 /* live_activityExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D748AA2A2E4B755600FB8E99 /* live_activityExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		D7CC9FD62E4B46A8007E6827 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = D7CC9FD52E4B46A8007E6827 /* GoogleService-Info.plist */; };
+		DA53FE222E4BB1230062AD3A /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = DA53FE212E4BB1230062AD3A /* GoogleService-Info.plist */; };
 		E9DD935AD2D7D9D171FF5299 /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D6A59990F74EDDEC0122E229 /* Pods_Runner.framework */; };
 /* End PBXBuildFile section */
 
@@ -87,8 +87,8 @@
 		D748AA2B2E4B755700FB8E99 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		D748AA2D2E4B755700FB8E99 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		D748AA482E4B770300FB8E99 /* live_activityExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = live_activityExtension.entitlements; sourceTree = "<group>"; };
-		D7CC9FD52E4B46A8007E6827 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		D7CC9FD72E4B50A5007E6827 /* Runner.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Runner.entitlements; sourceTree = "<group>"; };
+		DA53FE212E4BB1230062AD3A /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		DAB0B535A57F0D3F8C7ED95D /* Pods-Runner.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"; sourceTree = "<group>"; };
 		E7FF19C1F0DF5693DC62CEEB /* Pods-Runner.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"; sourceTree = "<group>"; };
 		EC104159A7520BECBE75ADA0 /* Pods-RunnerTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.release.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.release.xcconfig"; sourceTree = "<group>"; };
@@ -96,7 +96,7 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		D748AA442E4B755A00FB8E99 /* Exceptions for "live_activity" folder in "live_activityExtension" target */ = {
+		D748AA442E4B755A00FB8E99 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
@@ -106,18 +106,7 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		D748AA2F2E4B755700FB8E99 /* live_activity */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				D748AA442E4B755A00FB8E99 /* Exceptions for "live_activity" folder in "live_activityExtension" target */,
-			);
-			explicitFileTypes = {
-			};
-			explicitFolders = (
-			);
-			path = live_activity;
-			sourceTree = "<group>";
-		};
+		D748AA2F2E4B755700FB8E99 /* live_activity */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (D748AA442E4B755A00FB8E99 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = live_activity; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -208,8 +197,8 @@
 		97C146F01CF9000F007C117D /* Runner */ = {
 			isa = PBXGroup;
 			children = (
+				DA53FE212E4BB1230062AD3A /* GoogleService-Info.plist */,
 				D7CC9FD72E4B50A5007E6827 /* Runner.entitlements */,
-				D7CC9FD52E4B46A8007E6827 /* GoogleService-Info.plist */,
 				97C146FA1CF9000F007C117D /* Main.storyboard */,
 				97C146FD1CF9000F007C117D /* Assets.xcassets */,
 				97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */,
@@ -358,7 +347,7 @@
 			files = (
 				97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */,
 				3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */,
-				D7CC9FD62E4B46A8007E6827 /* GoogleService-Info.plist in Resources */,
+				DA53FE222E4BB1230062AD3A /* GoogleService-Info.plist in Resources */,
 				97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */,
 				97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
 			);
@@ -382,9 +371,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -459,9 +452,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;

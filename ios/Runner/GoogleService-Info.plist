@@ -9,7 +9,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>ongi</string>
+	<string>com.example.ongi</string>
 	<key>PROJECT_ID</key>
 	<string>ongi-bbb67</string>
 	<key>STORAGE_BUCKET</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:915531239544:ios:a5a1936f5f8c2275b15d8d</string>
+	<string>1:915531239544:ios:77857edd829cb3cfb15d8d</string>
 </dict>
 </plist>

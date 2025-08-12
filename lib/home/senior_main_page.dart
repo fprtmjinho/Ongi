@@ -74,7 +74,7 @@ class _SeniorMainPageState extends State<SeniorMainPageView> {
         // var first = data.isEmpty ? null : data[0];
         var first = getController<SeniorHomeController>().first;
         List<String> voiceList = [];
-        voiceList = getController<AlarmController>().mealVoices;
+        voiceList = first!.type == AlarmType.Meal ? getController<AlarmController>().mealVoices : getController<AlarmController>().medicationVoices;
         final random = Random();
         String voice = "";
         if (voiceList.isEmpty || first == null){

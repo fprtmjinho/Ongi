@@ -64,6 +64,7 @@ class AccountController extends IController {
       var tokenData = TokenData(accessToken: response.body!.data!.accessToken!, refreshToken: response.body!.data!.refreshToken!);
       getController<TokenController>().setToken(tokenData);
       getController<FCMController>().saveToken(context);
+      getController<FCMController>().test(context);
       getController<UserController>().alertMax = response.body!.data!.alertMax;
       await getController<UserController>().getUserInfo(context);
       loginState = LoginState.success;

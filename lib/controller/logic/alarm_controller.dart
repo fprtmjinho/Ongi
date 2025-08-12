@@ -50,7 +50,8 @@ class AlarmController extends IController{
       final now = DateTime.now();
       final first = seniorData.first;
       final firstTime = first.dateTime;
-
+      print(firstTime);
+      print(now);
       if (!now.isBefore(firstTime)) {
         // 알림 띄우기
         FFAppState().update(() {

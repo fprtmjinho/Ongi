@@ -10,6 +10,8 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:ongi/api/api_definitions.dart';
 import 'package:ongi_network/network.dart';
 import 'package:ongi_network/request.dart';
+import 'token_controller.dart';
+import 'package:dio/dio.dart';
 
 import '../../request_body/generated/register_fcm.dart' as request_register_fcm;
 import '../../response_body/generated/register_fcm.dart'
@@ -159,6 +161,43 @@ class FCMController extends IController {
         print(response.statusCode);
         print('fcm저장 실패');
       }
+    }
+  }
+
+  Future test(BuildContext context) async{
+    String uri = 'https://ongissu.shop/push/test/token';
+    final dio = Dio();
+    final accessToken = await getController<TokenController>().getAccessToken(context, VoiceRecord);
+    String? fcmToken;
+    try {
+      fcmToken = await FirebaseMessaging.instance.getToken();
+    } on FirebaseException catch (e) {
+      log("[FCMController] FCM Token Exception: ${e.message}");
+    }
+    final response = await dio.post(
+      uri,
+      data: {
+        "token": fcmToken,
+        "title": "string",
+        "body": "string"
+      },
+      options: Options(
+        headers: {
+          'Authorization': 'Bearer $accessToken',
+          'Content-Type': 'application/json',
+        },
+      ),
+    );
+
+    if (response.statusCode == 200) {
+      print("성공");
+    } else if (response.statusCode == 403){
+      print("권한 없음");
+    } else if (response.statusCode == 404){
+      // TODO : reissue or loginPage
+    }else{
+      print("통신 실패");
+      print(response.statusCode);
     }
   }
 }

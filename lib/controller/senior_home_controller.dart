@@ -38,7 +38,7 @@ class SeniorHomeController extends IController{
     await getController<HelperHomeController>().apiTodayUserSchedule(context);
     await makeData();
     DateTime now = DateTime.now();
-    DateTime threshold = now.subtract(Duration(minutes: 30));
+    DateTime threshold = now.subtract(Duration(minutes: 1));
     seniorData
       ..removeWhere((element) => element.dateTime.isBefore(threshold))
       ..sort((a, b) => a.dateTime.compareTo(b.dateTime));
@@ -55,7 +55,7 @@ class SeniorHomeController extends IController{
           dateTime: DateTime(now.year, now.month, now.day, time.hour, time.minute),
           name: data.name!,
           type: AlarmType.Meal,
-          time: '${data.time!}:00'
+          time: '${data.time!}'
       );
       seniorData.add(item);
     });
@@ -68,7 +68,7 @@ class SeniorHomeController extends IController{
           dateTime: DateTime(now.year, now.month, now.day, time.hour, time.minute),
           name: data.name!,
           type: AlarmType.Medicine,
-          time: '${data.time!}:00'
+          time: '${data.time!}'
       );
       seniorData.add(item);
     });
@@ -129,7 +129,7 @@ class SeniorHomeController extends IController{
           dateTime: DateTime(now.year, now.month, now.day, time.hour, time.minute),
           name: data.title!,
           type: data.type == 'MEAL' ? AlarmType.Meal : AlarmType.Medicine,
-          time: '${data.time!}:00'
+          time: '${data.time!}'
       );
       first = item;
       int index = seniorData.indexWhere((data) => data.id == first!.id);
@@ -186,6 +186,7 @@ class SeniorHomeController extends IController{
     } else if (response.statusCode == 404){
 
     }
+     seniorData.removeAt(0);
   }
   Future denyNotification(BuildContext context, String reason) async {
     var request = Request(
@@ -203,7 +204,7 @@ class SeniorHomeController extends IController{
           dateTime: DateTime(now.year, now.month, now.day, time.hour, time.minute),
           name: data.title!,
           type: data.type == 'MEAL' ? AlarmType.Meal : AlarmType.Medicine,
-          time: '${data.time!}:00'
+          time: '${data.time!}'
       );
       first = item;
       int index = seniorData.indexWhere((data) => data.id == first!.id);
@@ -218,6 +219,7 @@ class SeniorHomeController extends IController{
     } else if (response.statusCode == 401){
 
     }
+     seniorData.removeAt(0);
   }
   Future<bool?> showSeniorAlarmPassDialog(BuildContext context) async {
     return showDialog<bool>(
