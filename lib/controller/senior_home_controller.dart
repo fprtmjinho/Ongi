@@ -4,6 +4,7 @@ import 'package:ongi/backend/schema/enums/enums.dart';
 import 'package:ongi/backend/schema/structs/senior_home_struct.dart';
 import 'package:ongi/controller/controller_manager.dart';
 import 'package:ongi/controller/helper_home_controller.dart';
+import 'package:ongi/generated_by_flutter_flow/components/senior_alarm_pass/senior_alarm_pass_widget.dart';
 import 'package:ongi_network/network.dart';
 import 'package:dio/dio.dart';
 
@@ -132,6 +133,8 @@ class SeniorHomeController extends IController{
       );
       first = item;
       int index = seniorData.indexWhere((data) => data.id == first!.id);
+      print(index);
+      print(seniorData.length);
       if (seniorData.length - 1 > index){
         second = seniorData[index+1];
       }else {
@@ -215,5 +218,14 @@ class SeniorHomeController extends IController{
     } else if (response.statusCode == 401){
 
     }
+  }
+  Future<bool?> showSeniorAlarmPassDialog(BuildContext context) async {
+    return showDialog<bool>(
+        context: context,
+        builder: (BuildContext context) {
+          return Dialog(
+              child: SeniorAlarmPassWidget()
+          );
+        });
   }
 }

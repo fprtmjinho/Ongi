@@ -1,3 +1,6 @@
+import 'package:ongi/controller/controller_manager.dart';
+import 'package:ongi/controller/senior_home_controller.dart';
+
 import '/backend/schema/enums/enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -503,7 +506,32 @@ class _SeniorAlarmPassWidgetState extends State<SeniorAlarmPassWidget> {
                   name: '저장',
                   backgroundColor: FlutterFlowTheme.of(context).orangePrimary,
                   textColor: FlutterFlowTheme.of(context).white,
-                  action: () async {},
+                  action: () async {
+                    // 선택된 reason 가져오기
+                    String reason = '';
+                    switch (_model.reasonState) {
+                      case ReasonState.NotHungry:
+                        reason = '배가 안 고픔';
+                        break;
+                      case ReasonState.SomthingToDo:
+                        reason = '지금 할 일이 있음';
+                        break;
+                      case ReasonState.ETC:
+                        reason = _model.textController.text.trim();
+                        break;
+                      case null:
+                        // TODO: Handle this case.
+                        throw UnimplementedError();
+                      case ReasonState.None:
+                        // TODO: Handle this case.
+                        throw UnimplementedError();
+                    }
+
+                    await getController<SeniorHomeController>().denyNotification(context, reason);
+
+                    // 다이얼로그 닫기
+                    Navigator.pop(context, true); // true는 "변경됨" 표시용
+                  },
                 ),
               ),
             ),

@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:ongi/controller/controller_manager.dart';
+import 'package:ongi/controller/senior_home_controller.dart';
 import 'package:pedometer/pedometer.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -455,6 +457,7 @@ class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
                                           if (_model.itemList.length >= 1){
                                             _model.removeAtIndexFromItemList(0);
                                           }
+                                          FFAppState().isAlarm = false;
                                           safeSetState(() {});
                                         }
                                       },
@@ -508,6 +511,16 @@ class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
                                     ),
                                     FFButtonWidget(
                                       onPressed: () async {
+                                        if(FFAppState().isAlarm){
+                                          bool? updated = await getController<SeniorHomeController>().showSeniorAlarmPassDialog(context);
+                                          if (updated == true) {
+                                            setState(() {
+                                              _model.first = getController<SeniorHomeController>().first;
+                                              _model.second = getController<SeniorHomeController>().second;
+                                              FFAppState().isAlarm = false;
+                                            });
+                                          }
+                                        }
                                         // await actions.denyNotification(context, reason);
                                       },
                                       text: '다음에',
@@ -725,7 +738,7 @@ class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
                                               ),
                                             ),
                                             Text(
-                                              'time ',
+                                              widget.second!.time,
                                               style: FlutterFlowTheme.of(
                                                   context)
                                                   .bodyMedium
