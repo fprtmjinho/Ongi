@@ -449,7 +449,7 @@ class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
                                   MainAxisAlignment.spaceBetween,
                                   children: [
                                     FFButtonWidget(
-                                      onPressed: () async {
+                                      onPressed:   !FFAppState().isAlarm ? null : () async {
                                         if(FFAppState().isAlarm){
                                           await actions.confirmNotification(context);
                                           _model.first = widget.itemList!.length < 1 ? null : widget!.itemList![1];
@@ -510,7 +510,7 @@ class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
                                       ),
                                     ),
                                     FFButtonWidget(
-                                      onPressed: () async {
+                                      onPressed:  !FFAppState().isAlarm ? null : () async {
                                         if(FFAppState().isAlarm){
                                           bool? updated = await getController<SeniorHomeController>().showSeniorAlarmPassDialog(context);
                                           if (updated == true) {
