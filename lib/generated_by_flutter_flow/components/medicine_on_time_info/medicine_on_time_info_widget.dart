@@ -69,6 +69,7 @@ class _MedicineOnTimeInfoWidgetState extends State<MedicineOnTimeInfoWidget> {
               return ListView.separated(
                 padding: EdgeInsets.zero,
                 shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
                 scrollDirection: Axis.vertical,
                 itemCount: infoItems.length,
                 separatorBuilder: (_, __) => SizedBox(height: 14),

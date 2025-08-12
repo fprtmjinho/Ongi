@@ -57,6 +57,9 @@ Map<Type, HttpMethod> apiMethodMap = {
   GetMonthUserSchedule: HttpMethod.GET,
   GetDateUserSchedule: HttpMethod.GET,
   GetStepAI: HttpMethod.POST,
+  GetNotification: HttpMethod.GET,
+  ConfirmNotification: HttpMethod.POST,
+  DenyNotification: HttpMethod.POST,
 };
 
 Map<Type, String> apiEndPointMap = {
@@ -105,4 +108,7 @@ Map<Type, String> apiEndPointMap = {
   GetMonthUserSchedule: "/user-schedule/by-range",
   GetDateUserSchedule: "/user-schedule/by-date",
   GetStepAI: "/ai/generate/feedback",
+  GetNotification: "/notification",
+  ConfirmNotification: "/notification/next/confirm",
+  DenyNotification: "/notification/next/deny",
 };

@@ -136,3 +136,12 @@ class GetDateUserSchedule {}
 
 @APIGenerate(HttpMethod.POST, "/ai/generate/feedback")
 class GetStepAI {}
+
+@APIGenerate(HttpMethod.GET, "/notification")
+class GetNotification {}
+
+@APIGenerate(HttpMethod.POST, "/notification/next/confirm")
+class ConfirmNotification {}
+
+@APIGenerate(HttpMethod.POST, "/notification/next/deny")
+class DenyNotification {}

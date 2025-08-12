@@ -411,7 +411,7 @@ class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
                                     padding: EdgeInsetsDirectional.fromSTEB(
                                         0, 10, 0, 10),
                                     child: Text(
-                                      'time',
+                                      widget.first?.time ?? '',
                                       textAlign: TextAlign.center,
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
@@ -450,13 +450,15 @@ class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
                                   children: [
                                     FFButtonWidget(
                                       onPressed: () async {
-                                        await actions.checkSchedule(context, _model.first!);
-                                        _model.first = widget.itemList!.length < 1 ? null : widget!.itemList![1];
-                                        _model.second = widget.itemList!.length < 2 ? null : widget!.itemList![1];
-                                        if (_model.itemList.length >= 1){
-                                          _model.removeAtIndexFromItemList(0);
+                                        if(FFAppState().isAlarm){
+                                          await actions.confirmNotification(context);
+                                          _model.first = widget.itemList!.length < 1 ? null : widget!.itemList![1];
+                                          _model.second = widget.itemList!.length < 2 ? null : widget!.itemList![1];
+                                          if (_model.itemList.length >= 1){
+                                            _model.removeAtIndexFromItemList(0);
+                                          }
+                                          safeSetState(() {});
                                         }
-                                        safeSetState(() {});
                                       },
                                       text: '확인',
                                       options: FFButtonOptions(
@@ -507,8 +509,8 @@ class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
                                       ),
                                     ),
                                     FFButtonWidget(
-                                      onPressed: () {
-                                        print('Button pressed ...');
+                                      onPressed: () async {
+                                        // await actions.denyNotification(context, reason);
                                       },
                                       text: '다음에',
                                       options: FFButtonOptions(

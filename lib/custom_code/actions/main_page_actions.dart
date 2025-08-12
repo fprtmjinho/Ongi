@@ -50,6 +50,12 @@ Future deleteMeal(BuildContext context, int id, void Function(List<MealTimeBoxSt
 Future startAlarmChecker(BuildContext context) async {
   getController<AlarmController>().startAlarmChecker(context);
 }
-Future checkSchedule(BuildContext context, SeniorHomeStruct data) async {
-  await getController<SeniorHomeController>().checkSchedule(context, data);
+Future getNotification(BuildContext context) async {
+  await getController<SeniorHomeController>().getNotification(context);
+}
+Future confirmNotification(BuildContext context) async {
+  await getController<SeniorHomeController>().confirmNotification(context);
+}
+Future denyNotification(BuildContext context, String reason) async {
+  await getController<SeniorHomeController>().denyNotification(context, reason);
 }
