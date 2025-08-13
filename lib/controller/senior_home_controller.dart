@@ -11,88 +11,114 @@ import 'package:dio/dio.dart';
 import '../backend/schema/structs/index.dart';
 import '../flutter_flow/flutter_flow.dart';
 
-import '../request_body/generated/deny_notification.dart' as request_deny_notification;
+import '../request_body/generated/deny_notification.dart'
+    as request_deny_notification;
 
-import '../response_body/generated/get_today_user_schedule.dart' as response_get_today_schedule;
-import '../response_body/generated/confirm_notification.dart' as response_confirm_notification;
+import '../response_body/generated/get_today_user_schedule.dart'
+    as response_get_today_schedule;
+import '../response_body/generated/confirm_notification.dart'
+    as response_confirm_notification;
 
 import 'logic/token_controller.dart';
+import 'package:intl/intl.dart';
 
-class SeniorHomeController extends IController{
+// ✅ Live Activity 서비스 직접 사용(DI 없음)
+import 'package:ongi/services/live_activity_service.dart';
+
+class SeniorHomeController extends IController {
   List<SeniorHomeStruct> seniorData = [];
   List<CheckBoxStruct> mealState = [];
   List<CheckBoxStruct> medicineState = [];
 
-  late SeniorHomeStruct? first;
-  late SeniorHomeStruct? second;
+  SeniorHomeStruct? first;
+  SeniorHomeStruct? second;
 
+  // ✅ 서비스 직접 생성
+  final LiveActivityService _live = LiveActivityService();
 
   @override
   Future<void> init() async {
-    // TODO: implement init
     seniorData = [];
   }
 
-  Future sortSeniorHomeItem(BuildContext context) async {
-    init();
-    await getController<HelperHomeController>().apiTodayUserSchedule(context);
-    await makeData();
-    DateTime now = DateTime.now();
-    DateTime threshold = now.subtract(Duration(minutes: 1));
-    seniorData
-      ..removeWhere((element) => element.dateTime.isBefore(threshold))
-      ..sort((a, b) => a.dateTime.compareTo(b.dateTime));
-  }
-  Future makeData() async {
-    var mealData = getController<HelperHomeController>().mealState;
-    var medicineData = getController<HelperHomeController>().medicineState;
-    mealData.forEach((data){
-      final now = DateTime.now();
-      final format = DateFormat('HH:mm');
-      final time = format.parse(data.time!);
-      var item = SeniorHomeStruct(
-          id: data.id!,
-          dateTime: DateTime(now.year, now.month, now.day, time.hour, time.minute),
-          name: data.name!,
-          type: AlarmType.Meal,
-          time: '${data.time!}'
-      );
-      seniorData.add(item);
-    });
-    medicineData.forEach((data){
-      final now = DateTime.now();
-      final format = DateFormat('HH:mm');
-      final time = format.parse(data.time!);
-      var item = SeniorHomeStruct(
-          id: data.id!,
-          dateTime: DateTime(now.year, now.month, now.day, time.hour, time.minute),
-          name: data.name!,
-          type: AlarmType.Medicine,
-          time: '${data.time!}'
-      );
-      seniorData.add(item);
-    });
-    print("make");
-    print(getController<SeniorHomeController>().seniorData.length);
-  }
-  Future apiTodayUserSchedule(BuildContext context) async {
-    init();
-    var request = Request(
-        GetTodayUserSchedule, EmptyRequestBody());
-    var response = await sendHttp(
-        context, request,
-        response_get_today_schedule.GetTodayUserSchedule.fromJson);
-    if (response.statusCode == 200) {
-      saveTodayMealSchedule(response.body!.data!.userMealScheduleList!);
-      saveTodayMedicineSchedule(response.body!.data!.userMedicationScheduleList!);
-    } else if (response.statusCode == 404) {
-      // TODO : reissue or login page
+  Future<void> _syncLive() async {
+    // first 가 null 이면 서비스가 알아서 end()
+    try {
+      await _live.syncFrom(first);
+    } catch (_) {
+      // Live Activities 미지원/예외 무시
     }
   }
-  void saveTodayMealSchedule(List<response_get_today_schedule.UserMealSchedule> data){
+
+  Future sortSeniorHomeItem(BuildContext context) async {
+    await init();
+    await getController<HelperHomeController>().apiTodayUserSchedule(context);
+    await makeData();
+
+    final now = DateTime.now();
+    final threshold = now.subtract(const Duration(minutes: 1));
+
+    seniorData
+      ..removeWhere((e) => e.dateTime.isBefore(threshold))
+      ..sort((a, b) => a.dateTime.compareTo(b.dateTime));
+  }
+
+  Future makeData() async {
+    final mealData = getController<HelperHomeController>().mealState;
+    final medicineData = getController<HelperHomeController>().medicineState;
+
+    for (final data in mealData) {
+      final now = DateTime.now();
+      final t = DateFormat('HH:mm').parse(data.time!);
+      seniorData.add(
+        SeniorHomeStruct(
+          id: data.id!,
+          dateTime: DateTime(now.year, now.month, now.day, t.hour, t.minute),
+          name: data.name!,
+          type: AlarmType.Meal,
+          time: data.time!,
+        ),
+      );
+    }
+    for (final data in medicineData) {
+      final now = DateTime.now();
+      final t = DateFormat('HH:mm').parse(data.time!);
+      seniorData.add(
+        SeniorHomeStruct(
+          id: data.id!,
+          dateTime: DateTime(now.year, now.month, now.day, t.hour, t.minute),
+          name: data.name!,
+          type: AlarmType.Medicine,
+          time: data.time!,
+        ),
+      );
+    }
+  }
+
+  Future apiTodayUserSchedule(BuildContext context) async {
+    await init();
+    final request = Request(GetTodayUserSchedule, EmptyRequestBody());
+    final response = await sendHttp(
+      context,
+      request,
+      response_get_today_schedule.GetTodayUserSchedule.fromJson,
+    );
+    if (response.statusCode == 200) {
+      saveTodayMealSchedule(response.body!.data!.userMealScheduleList!);
+      saveTodayMedicineSchedule(
+        response.body!.data!.userMedicationScheduleList!,
+      );
+    } else if (response.statusCode == 404) {
+      // TODO: reissue or go login
+    }
+  }
+
+  void saveTodayMealSchedule(
+    List<response_get_today_schedule.UserMealSchedule> data,
+  ) {
     var name = "";
-    data.forEach((schedule){
-      switch (schedule.mealScheduleName){
+    for (final schedule in data) {
+      switch (schedule.mealScheduleName) {
         case "BREAKFAST":
           name = "아침식사";
           break;
@@ -103,131 +129,180 @@ class SeniorHomeController extends IController{
           name = "저녁식사";
           break;
       }
-      String timeStr = schedule.mealScheduleTime!.substring(0, 5);
-      mealState.add(CheckBoxStruct(id: schedule.mealId, checked: schedule.status, name: name, time: timeStr, reason: " ", none: false));
-    });
+      final timeStr = schedule.mealScheduleTime!.substring(0, 5); // "HH:mm"
+      mealState.add(
+        CheckBoxStruct(
+          id: schedule.mealId,
+          checked: schedule.status,
+          name: name,
+          time: timeStr,
+          reason: " ",
+          none: false,
+        ),
+      );
+    }
   }
-  void saveTodayMedicineSchedule(List<response_get_today_schedule.UserMedicationSchedule> data){
-    data.forEach((schedule){
-      String timeStr = schedule.medicationTime!;
-      medicineState.add(CheckBoxStruct(id: schedule.scheduleId, checked: schedule.isTaken, name: schedule.medicationName, time: timeStr, reason: " ", none : false));
-    });
+
+  void saveTodayMedicineSchedule(
+    List<response_get_today_schedule.UserMedicationSchedule> data,
+  ) {
+    for (final schedule in data) {
+      final timeStr = schedule.medicationTime!; // "HH:mm" 가정
+      medicineState.add(
+        CheckBoxStruct(
+          id: schedule.scheduleId,
+          checked: schedule.isTaken,
+          name: schedule.medicationName,
+          time: timeStr,
+          reason: " ",
+          none: false,
+        ),
+      );
+    }
   }
+
   Future getNotification(BuildContext context) async {
-    var request = Request(
-        GetNotification, EmptyRequestBody());
-    var response = await sendHttp(
-        context, request,
-        response_confirm_notification.ConfirmNotification.fromJson);
-    if(response.statusCode == 200){
-      final data = response.body!.data!;
+    final request = Request(GetNotification, EmptyRequestBody());
+    final response = await sendHttp(
+      context,
+      request,
+      response_confirm_notification.ConfirmNotification.fromJson,
+    );
+
+    if (response.statusCode == 200) {
+      final d = response.body!.data!;
       final now = DateTime.now();
-      final format = DateFormat('HH:mm');
-      final time = format.parse(data.time!);
-      var item = SeniorHomeStruct(
-          id: data.scheduleId!,
-          dateTime: DateTime(now.year, now.month, now.day, time.hour, time.minute),
-          name: data.title!,
-          type: data.type == 'MEAL' ? AlarmType.Meal : AlarmType.Medicine,
-          time: '${data.time!}'
+      final t = DateFormat('HH:mm').parse(d.time!);
+
+      final item = SeniorHomeStruct(
+        id: d.scheduleId!,
+        dateTime: DateTime(now.year, now.month, now.day, t.hour, t.minute),
+        name: d.title!,
+        type: d.type == 'MEAL' ? AlarmType.Meal : AlarmType.Medicine,
+        time: d.time!,
       );
       first = item;
-      int index = seniorData.indexWhere((data) => data.id == first!.id);
-      print(index);
-      print(seniorData.length);
-      if (seniorData.length - 1 > index){
-        second = seniorData[index+1];
-      }else {
+
+      final idx = seniorData.indexWhere((e) => e.id == item.id);
+      if (idx != -1 && (seniorData.length - 1) > idx) {
+        second = seniorData[idx + 1];
+      } else {
         second = null;
       }
-    } else if (response.statusCode == 204){
+
+      await _syncLive(); // ✅ first 세팅 직후 동기화
+    } else if (response.statusCode == 204) {
       first = null;
       second = null;
-    }else if (response.statusCode == 400){
-
-    }else if (response.statusCode == 401){
-
-    }else if (response.statusCode == 404){
-
+      await _syncLive(); // ✅ 종료
+    } else if (response.statusCode == 400) {
+      // TODO
+    } else if (response.statusCode == 401) {
+      // TODO
+    } else if (response.statusCode == 404) {
+      // TODO
     }
   }
+
   Future confirmNotification(BuildContext context) async {
-    var request = Request(
-        ConfirmNotification, EmptyRequestBody());
-    var response = await sendHttp(
-        context, request,
-        response_confirm_notification.ConfirmNotification.fromJson);
-    if(response.statusCode == 200){
-      final data = response.body!.data!;
+    final request = Request(ConfirmNotification, EmptyRequestBody());
+    final response = await sendHttp(
+      context,
+      request,
+      response_confirm_notification.ConfirmNotification.fromJson,
+    );
+
+    if (response.statusCode == 200) {
+      final d = response.body!.data!;
       final now = DateTime.now();
-      final format = DateFormat('HH:mm');
-      final time = format.parse(data.time!);
-      var item = SeniorHomeStruct(
-          id: data.scheduleId!,
-          dateTime: DateTime(now.year, now.month, now.day, time.hour, time.minute),
-          name: data.title!,
-          type: data.type == 'MEAL' ? AlarmType.Meal : AlarmType.Medicine,
-          time: '${data.time!}:00'
+      final t = DateFormat('HH:mm').parse(d.time!);
+
+      final item = SeniorHomeStruct(
+        id: d.scheduleId!,
+        dateTime: DateTime(now.year, now.month, now.day, t.hour, t.minute),
+        name: d.title!,
+        type: d.type == 'MEAL' ? AlarmType.Meal : AlarmType.Medicine,
+        time: d.time!,
       );
       first = item;
-      int index = seniorData.indexWhere((data) => data.id == first!.id);
-      if (seniorData.length - 1 > index){
-        second = seniorData[index+1];
-      }else {
+
+      final idx = seniorData.indexWhere((e) => e.id == item.id);
+      if (idx != -1 && (seniorData.length - 1) > idx) {
+        second = seniorData[idx + 1];
+      } else {
         second = null;
       }
-    } else if (response.statusCode == 204){
+
+      await _syncLive(); // ✅
+    } else if (response.statusCode == 204) {
       first = null;
       second = null;
-    } else if (response.statusCode == 400){
-
-    } else if (response.statusCode == 401){
-
-    } else if (response.statusCode == 404){
-
+      await _syncLive(); // ✅ 종료
+    } else if (response.statusCode == 400) {
+      // TODO
+    } else if (response.statusCode == 401) {
+      // TODO
+    } else if (response.statusCode == 404) {
+      // TODO
     }
-     seniorData.removeAt(0);
+
+    if (seniorData.isNotEmpty) {
+      seniorData.removeAt(0);
+    }
   }
+
   Future denyNotification(BuildContext context, String reason) async {
-    var request = Request(
-        DenyNotification, request_deny_notification.DenyNotification(reason: reason));
-    var response = await sendHttp(
-        context, request,
-        response_confirm_notification.ConfirmNotification.fromJson);
-    if(response.statusCode == 200){
-      final data = response.body!.data!;
+    final request = Request(
+      DenyNotification,
+      request_deny_notification.DenyNotification(reason: reason),
+    );
+    final response = await sendHttp(
+      context,
+      request,
+      response_confirm_notification.ConfirmNotification.fromJson,
+    );
+
+    if (response.statusCode == 200) {
+      final d = response.body!.data!;
       final now = DateTime.now();
-      final format = DateFormat('HH:mm');
-      final time = format.parse(data.time!);
-      var item = SeniorHomeStruct(
-          id: data.scheduleId!,
-          dateTime: DateTime(now.year, now.month, now.day, time.hour, time.minute),
-          name: data.title!,
-          type: data.type == 'MEAL' ? AlarmType.Meal : AlarmType.Medicine,
-          time: '${data.time!}'
+      final t = DateFormat('HH:mm').parse(d.time!);
+
+      final item = SeniorHomeStruct(
+        id: d.scheduleId!,
+        dateTime: DateTime(now.year, now.month, now.day, t.hour, t.minute),
+        name: d.title!,
+        type: d.type == 'MEAL' ? AlarmType.Meal : AlarmType.Medicine,
+        time: d.time!,
       );
       first = item;
-      int index = seniorData.indexWhere((data) => data.id == first!.id);
-      if (seniorData.length - 1 > index){
-        second = seniorData[index+1];
-      }else {
+
+      final idx = seniorData.indexWhere((e) => e.id == item.id);
+      if (idx != -1 && (seniorData.length - 1) > idx) {
+        second = seniorData[idx + 1];
+      } else {
         second = null;
       }
-    } else if (response.statusCode == 204){
+
+      await _syncLive(); // ✅
+    } else if (response.statusCode == 204) {
       first = null;
       second = null;
-    } else if (response.statusCode == 401){
-
+      await _syncLive(); // ✅ 종료
+    } else if (response.statusCode == 401) {
+      // TODO
     }
-     seniorData.removeAt(0);
+
+    if (seniorData.isNotEmpty) {
+      seniorData.removeAt(0);
+    }
   }
+
   Future<bool?> showSeniorAlarmPassDialog(BuildContext context) async {
     return showDialog<bool>(
-        context: context,
-        builder: (BuildContext context) {
-          return Dialog(
-              child: SeniorAlarmPassWidget()
-          );
-        });
+      context: context,
+      builder: (BuildContext context) {
+        return const Dialog(child: SeniorAlarmPassWidget());
+      },
+    );
   }
 }

@@ -55,7 +55,7 @@ class _MyAppState extends State<MyApp> {
         await live.start(
           subtitle: '혈압약 드실 시간이에요',
           timeText: '오전 7:00',
-          deepLink: 'fla://call?number=010-2141-0530',
+          deepLink: 'fla://call?number=010-5288-2669',
         );
       }
     });
