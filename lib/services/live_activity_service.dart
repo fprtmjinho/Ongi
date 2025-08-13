@@ -86,6 +86,7 @@ class LiveActivityService {
     final subtitle = first.type == AlarmType.Meal
         ? '${first.name} 시간이에요'
         : '${first.name} 복용 시간이에요';
+    print(first.name);
     final timeText = _formatKoTime(first.dateTime);
     const actionLabel = '응급 전화';
     const deepLink = 'fla://call?number=010-2141-0530';
