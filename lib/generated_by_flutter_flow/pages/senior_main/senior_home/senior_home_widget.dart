@@ -184,7 +184,7 @@ class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
                         ),
                       ),
                     ),
-                    if (widget!.first != null)
+                    if (_model!.first != null)
                       Padding(
                         padding: EdgeInsetsDirectional.fromSTEB(10, 31, 0, 0),
                         child: Container(
@@ -411,7 +411,7 @@ class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
                                     padding: EdgeInsetsDirectional.fromSTEB(
                                         0, 10, 0, 10),
                                     child: Text(
-                                      widget.first?.time ?? '',
+                                      _model.first?.time ?? '',
                                       textAlign: TextAlign.center,
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
@@ -628,7 +628,7 @@ class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
                                   child: Column(
                                     mainAxisSize: MainAxisSize.max,
                                     children: [
-                                      if (widget!.second != null)
+                                      if (_model!.second != null)
                                         Row(
                                           mainAxisSize: MainAxisSize.max,
                                           mainAxisAlignment:
@@ -671,7 +671,7 @@ class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
                                                   ),
                                                   TextSpan(
                                                     text:
-                                                    '${widget!.second?.type == AlarmType.Meal ? '식사' : '약'}:',
+                                                    '${_model!.second?.type == AlarmType.Meal ? '식사' : '약'}:',
                                                     style: TextStyle(
                                                       color:
                                                       FlutterFlowTheme.of(
@@ -741,7 +741,7 @@ class _SeniorHomeWidgetState extends State<SeniorHomeWidget> {
                                               ),
                                             ),
                                             Text(
-                                              widget.second!.time,
+                                              _model.second!.time,
                                               style: FlutterFlowTheme.of(
                                                   context)
                                                   .bodyMedium

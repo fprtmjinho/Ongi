@@ -51,13 +51,6 @@ class _MyAppState extends State<MyApp> {
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final live = LiveActivityService();
-      if (await live.isEnabled()) {
-        await live.start(
-          subtitle: '혈압약 드실 시간이에요',
-          timeText: '오전 7:00',
-          deepLink: 'fla://call?number=010-2141-0530',
-        );
-      }
     });
 
     // iOS에서만 딥링크 수신 리스너 활성화
@@ -66,7 +59,7 @@ class _MyAppState extends State<MyApp> {
       dev.log('deeplink uri: $u');
 
       if (u.scheme == 'fla' && u.host == 'call') {
-        final number = u.queryParameters['number'] ?? '010-2141-0530'; // 기본값
+        final number = u.queryParameters['number'] ?? '010-5288-2669'; // 기본값
         final telUri = Uri(scheme: 'tel', path: number);
 
         if (await canLaunchUrl(telUri)) {

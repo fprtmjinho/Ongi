@@ -173,7 +173,6 @@
 		97C146E51CF9000F007C117D = {
 			isa = PBXGroup;
 			children = (
-				D748AA482E4B770300FB8E99 /* live_activityExtension.entitlements */,
 				9740EEB11CF90186004384FC /* Flutter */,
 				97C146F01CF9000F007C117D /* Runner */,
 				D748AA2F2E4B755700FB8E99 /* live_activity */,
@@ -200,6 +199,7 @@
 				DA53FE212E4BB1230062AD3A /* GoogleService-Info.plist */,
 				D7CC9FD72E4B50A5007E6827 /* Runner.entitlements */,
 				97C146FA1CF9000F007C117D /* Main.storyboard */,
+				D748AA482E4B770300FB8E99 /* live_activityExtension.entitlements */,
 				97C146FD1CF9000F007C117D /* Assets.xcassets */,
 				97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */,
 				97C147021CF9000F007C117D /* Info.plist */,
